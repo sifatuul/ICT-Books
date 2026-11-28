@@ -280,6 +280,24 @@ body {
     justify-content: center;
     letter-spacing: 0.5px;
     flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.avatar-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.avatar-fallback {
+    position: relative;
+    z-index: 1;
 }
 
 .avatar-mini { width: 28px; height: 28px; font-size: 0.78rem; }
@@ -350,7 +368,7 @@ body {
     gap: 8px;
 }
 
-.status-pill, .mode-badge {
+.status-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -360,16 +378,6 @@ body {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
     color: var(--text-muted);
-}
-
-.mode-badge {
-    background: rgba(245, 158, 11, 0.14);
-    border-color: rgba(245, 158, 11, 0.4);
-    color: #b45309;
-}
-
-[data-theme="dark"] .mode-badge {
-    color: #fbbf24;
 }
 
 /* --- HOME VIEW --- */

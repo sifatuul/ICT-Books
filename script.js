@@ -5,7 +5,7 @@ const CONFIG = {
     USERNAME: 'sifatuul',
     REPO: 'ICT-Books',              // <-- আপনার নতুন GitHub Repository-এর নাম এখানে দিন
     BRANCH: 'main',
-    ACCESS_PASSWORD: 'ICT2026',     // <-- অ্যাক্সেস পাসওয়ার্ড
+    ACCESS_PASSWORD: 'ICT2027',     // <-- অ্যাক্সেস পাসওয়ার্ড
     AUTH_DURATION_MS: 24 * 60 * 60 * 1000, // 24 hours
     CACHE_PREFIX: 'ict_books_v2_',
     IGNORED_FOLDERS: [
@@ -15,7 +15,8 @@ const CONFIG = {
         name: 'MD Sifatul Islam',
         trspId: 'TRSP ID - 860',
         phone: '01914510064',
-        whatsapp: '8801914510064'
+        whatsapp: '8801914510064',
+        avatar: 'creator pic.png'   // <-- এই নামের ছবিটি index.html-এর পাশে রাখুন
     }
 };
 
@@ -39,7 +40,6 @@ function getRawUrl(repoPath) {
 // =========================================================================
 const state = {
     view: 'home',            // 'home' | 'workspace'
-    demoMode: false,
     books: [],
     currentBook: null,       // { name, path }
     chapters: [],            // [{ name, path }]
@@ -50,41 +50,6 @@ const state = {
     searchQuery: '',
     pendingAuthAction: null,
     lightboxImage: null
-};
-
-// Optional Demo Dataset (used only if user clicks "ডেমো মোড দেখুন" before pushing repo)
-const DEMO_DATA = {
-    books: [
-        { name: 'HSC ICT (V2026)', path: 'HSC ICT (V2026)' },
-        { name: 'Class 9-10 ICT Guide', path: 'Class 9-10 ICT Guide' },
-        { name: 'ICT Practical & Lab Manual', path: 'ICT Practical & Lab Manual' }
-    ],
-    chaptersByBook: {
-        'HSC ICT (V2026)': {
-            rootFiles: [
-                { name: 'HSC_ICT_Full_Book_Master.zip', path: 'HSC ICT (V2026)/HSC_ICT_Full_Book_Master.zip', size: 18450000 }
-            ],
-            chapters: [
-                { name: 'অধ্যায় ০১ - তথ্য ও যোগাযোগ প্রযুক্তি', path: 'HSC ICT (V2026)/অধ্যায় ০১ - তথ্য ও যোগাযোগ প্রযুক্তি' },
-                { name: 'অধ্যায় ০২ - কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং', path: 'HSC ICT (V2026)/অধ্যায় ০২ - কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং' },
-                { name: 'অধ্যায় ০৩ - সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস', path: 'HSC ICT (V2026)/অধ্যায় ০৩ - সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস' }
-            ]
-        },
-        'Class 9-10 ICT Guide': {
-            rootFiles: [],
-            chapters: [
-                { name: 'অধ্যায় ০১ - তথ্য ও যোগাযোগ প্রযুক্তি এবং আমাদের বাংলাদেশ', path: 'Class 9-10 ICT Guide/অধ্যায় ০১' },
-                { name: 'অধ্যায় ০২ - কম্পিউটার ও কম্পিউটার ব্যবহারকারীর নিরাপত্তা', path: 'Class 9-10 ICT Guide/অধ্যায় ০২' }
-            ]
-        },
-        'ICT Practical & Lab Manual': {
-            rootFiles: [],
-            chapters: [
-                { name: 'ল্যাব ০১ - HTML ও ওয়েব ডিজাইন', path: 'ICT Practical & Lab Manual/ল্যাব ০১' },
-                { name: 'ল্যাব ০২ - C প্রোগ্রামিং ব্যবহারিক', path: 'ICT Practical & Lab Manual/ল্যাব ০২' }
-            ]
-        }
-    }
 };
 
 // =========================================================================
@@ -98,7 +63,6 @@ const els = {
     statTotalBooks: document.getElementById('stat-total-books'),
     statAuthState: document.getElementById('stat-auth-state'),
     repoLabel: document.getElementById('repo-label'),
-    modeBadge: document.getElementById('mode-badge'),
 
     // Topbar & Breadcrumbs
     mobileMenuBtn: document.getElementById('mobile-menu-btn'),
@@ -267,12 +231,6 @@ async function fetchBooks(forceRefresh = false) {
         </div>
     `;
 
-    if (state.demoMode) {
-        state.books = DEMO_DATA.books;
-        renderBooksGrid();
-        return;
-    }
-
     if (!forceRefresh) {
         const cached = safeGetSession('books');
         if (cached) {
@@ -308,23 +266,12 @@ async function fetchBooks(forceRefresh = false) {
                 <p>রিপোজিটরি <strong>${escapeHtml(CONFIG.USERNAME + '/' + CONFIG.REPO)}</strong> এখনও তৈরি না হয়ে থাকলে বা API লিমিট শেষ হলে এই ত্রুটি দেখাবে। <code>script.js</code>-এ <code>REPO</code> নাম ঠিক আছে কিনা যাচাই করুন।</p>
                 <div class="status-card-actions">
                     <button id="retry-books-btn" class="btn-primary" type="button"><i class="fa-solid fa-rotate"></i> আবার চেষ্টা করুন</button>
-                    <button id="enable-demo-btn" class="btn-outline" type="button"><i class="fa-solid fa-flask"></i> ডেমো মোড দেখুন</button>
                 </div>
             </div>
         `;
         const retryBtn = document.getElementById('retry-books-btn');
-        const demoBtn = document.getElementById('enable-demo-btn');
         if (retryBtn) retryBtn.addEventListener('click', () => fetchBooks(true));
-        if (demoBtn) demoBtn.addEventListener('click', enableDemoMode);
     }
-}
-
-function enableDemoMode() {
-    state.demoMode = true;
-    els.modeBadge.hidden = false;
-    state.books = DEMO_DATA.books;
-    renderBooksGrid();
-    showToast('ডেমো মোড চালু হয়েছে (নমুনা ICT বইসমূহ)', 'info');
 }
 
 function renderBooksGrid() {
@@ -392,14 +339,6 @@ async function loadBookWorkspace(book, forceRefresh = false) {
     els.chapterList.innerHTML = '<li class="chapter-item"><i class="fa-solid fa-spinner fa-spin"></i><span>লোড হচ্ছে...</span></li>';
     els.bookRootFilesSection.hidden = true;
     updateBreadcrumbs();
-
-    if (state.demoMode) {
-        const demoBook = DEMO_DATA.chaptersByBook[book.name] || { rootFiles: [], chapters: [] };
-        state.chapters = demoBook.chapters;
-        state.bookRootFiles = demoBook.rootFiles;
-        renderBookChapters();
-        return;
-    }
 
     const cacheKey = `book_${book.path}`;
     if (!forceRefresh) {
@@ -495,20 +434,6 @@ async function loadChapterContents(chapter, forceRefresh = false) {
     els.documentList.innerHTML = '<li class="status-card"><i class="fa-solid fa-spinner fa-spin"></i> ফাইল স্ক্যান করা হচ্ছে...</li>';
     els.imageGallery.innerHTML = '<div class="status-card"><i class="fa-solid fa-spinner fa-spin"></i> ছবির ফোল্ডার স্ক্যান করা হচ্ছে...</div>';
 
-    if (state.demoMode) {
-        state.currentAssets = {
-            docs: [
-                { name: `${chapter.name}_Master.zip`, path: `${chapter.path}/Master.zip`, size: 4250000 },
-                { name: 'Lecture_Notes.pdf', path: `${chapter.path}/Lecture_Notes.pdf`, size: 1450000 },
-                { name: 'Editable_Sheet.docx', path: `${chapter.path}/Editable_Sheet.docx`, size: 520000 },
-                { name: 'Diagram_Source.ai', path: `${chapter.path}/Diagram_Source.ai`, size: 2890000 }
-            ],
-            imageFolders: []
-        };
-        renderChapterAssets();
-        return;
-    }
-
     const cacheKey = `chapter_${chapter.path}`;
     if (!forceRefresh) {
         const cached = safeGetSession(cacheKey);
@@ -600,7 +525,7 @@ function formatBytes(bytes) {
 function createDocCardElement(doc) {
     const li = document.createElement('li');
     const lower = doc.name.toLowerCase();
-    const downloadUrl = state.demoMode ? '#' : getRawUrl(doc.path);
+    const downloadUrl = getRawUrl(doc.path);
 
     let iconClass = 'fa-solid fa-file icon-default';
     let cardClass = 'doc-card';
@@ -633,16 +558,9 @@ function createDocCardElement(doc) {
     const a = document.createElement('a');
     a.className = cardClass;
     a.href = downloadUrl;
-    if (!state.demoMode) {
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.setAttribute('download', doc.name);
-    } else {
-        a.addEventListener('click', (e) => {
-            e.preventDefault();
-            showToast(`ডেমো ফাইল: ${doc.name}`, 'info');
-        });
-    }
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('download', doc.name);
 
     a.innerHTML = `
         <span class="doc-icon-wrap"><i class="${iconClass}"></i></span>
@@ -1015,11 +933,26 @@ function bindEvents() {
     });
 }
 
+function initProfileAvatars() {
+    document.querySelectorAll('[data-profile-avatar] img.avatar-img').forEach(img => {
+        if (CONFIG.PROFILE.avatar) {
+            img.src = encodeURI(CONFIG.PROFILE.avatar);
+        }
+        img.addEventListener('error', () => {
+            img.style.display = 'none';
+        });
+        if (img.complete && img.naturalWidth === 0) {
+            img.style.display = 'none';
+        }
+    });
+}
+
 // Boot
 (function init() {
     const savedTheme = safeGetLocal(CONFIG.CACHE_PREFIX + 'theme') || 'light';
     applyTheme(savedTheme);
     updateAuthUI();
+    initProfileAvatars();
     bindEvents();
     fetchBooks();
 })();

@@ -12,6 +12,7 @@ Place each book as a folder in the root of your GitHub repository, and put chapt
 ├── style.css
 ├── script.js
 ├── font.ttf
+├── creator pic.png                         <-- Add your profile photo manually here
 ├── HSC ICT (2026)/                         <-- Level 1: Book Folder (shown on Home Page)
 │   ├── HSC_ICT_Full_Book.zip               <-- Optional Book-level Master File
 │   ├── অধ্যায় ০১ - তথ্য ও যোগাযোগ প্রযুক্তি/   <-- Level 2: Chapter Subfolder (shown in Sidebar)
@@ -32,7 +33,7 @@ Place each book as a folder in the root of your GitHub repository, and put chapt
    - `USERNAME`: `'sifatuul'`
    - `REPO`: `'ICT-Books'` (match your exact GitHub repository name)
    - `BRANCH`: `'main'`
-   - `ACCESS_PASSWORD`: `'ICT2026'` (change to your preferred password)
+   - `ACCESS_PASSWORD`: `'ICT2027'` (change to your preferred password)
 3. Enable **GitHub Pages** (`Settings → Pages → Deploy from branch → main / root`).
 4. Whenever you push new books or chapters, click the **সিঙ্ক (Sync)** button in the top bar to refresh the session cache immediately.
 
