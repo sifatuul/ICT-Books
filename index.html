@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Books Database — TRSP Work Portal</title>
+    <!-- FontAwesome 6 for crisp file & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Application Bar -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="মেনু খুলুন" title="অধ্যায় মেনু">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <button id="brand-home-btn" class="brand" type="button" title="হোম পেজে ফিরে যান">
+                <span class="brand-icon"><i class="fa-solid fa-microchip"></i></span>
+                <span class="brand-text">
+                    <span class="brand-title">ICT Books Database</span>
+                    <span class="brand-sub">TRSP Work Management Portal</span>
+                </span>
+            </button>
+        </div>
+
+        <div class="topbar-center">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="global-search" type="search" placeholder="বই, অধ্যায় বা ফাইল খুঁজুন..." autocomplete="off">
+                <button id="clear-search-btn" class="search-clear" type="button" aria-label="সার্চ মুছুন" hidden>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button id="sync-btn" class="action-pill" type="button" title="গিটহাব থেকে নতুন ডাটা সিঙ্ক করুন">
+                <i class="fa-solid fa-rotate"></i>
+                <span class="hide-sm">সিঙ্ক</span>
+            </button>
+            <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="থিম পরিবর্তন করুন" title="ডার্ক/লাইট মোড">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button id="lock-btn" class="icon-btn" type="button" aria-label="লক/আনলক" title="অ্যাক্সেস লক অবস্থা">
+                <i class="fa-solid fa-lock"></i>
+            </button>
+            <button id="profile-btn" class="profile-chip" type="button" title="প্রোফাইল তথ্য দেখুন">
+                <span class="avatar-mini">SI</span>
+                <span class="profile-chip-text hide-md">MD Sifatul Islam</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Navigation Bar -->
+    <nav id="breadcrumb-bar" class="breadcrumb-bar" aria-label="Breadcrumb">
+        <div class="breadcrumb-inner">
+            <button id="crumb-home" class="crumb-link active" type="button">
+                <i class="fa-solid fa-house"></i>
+                <span>হোম (বইসমূহ)</span>
+            </button>
+            <span id="crumb-book-sep" class="crumb-sep" hidden><i class="fa-solid fa-chevron-right"></i></span>
+            <button id="crumb-book" class="crumb-link" type="button" hidden></button>
+            <span id="crumb-chapter-sep" class="crumb-sep" hidden><i class="fa-solid fa-chevron-right"></i></span>
+            <span id="crumb-chapter" class="crumb-current" hidden></span>
+        </div>
+        <div class="breadcrumb-meta">
+            <span id="mode-badge" class="mode-badge" hidden>ডেমো মোড</span>
+            <span id="repo-status-badge" class="status-pill">
+                <i class="fa-brands fa-github"></i>
+                <span id="repo-label">GitHub Live</span>
+            </span>
+        </div>
+    </nav>
+
+    <!-- VIEW 1: HOME PAGE (BOOKS DIRECTORY + PROFILE CARD) -->
+    <section id="home-view" class="home-view">
+        <div class="home-hero">
+            <div class="hero-main">
+                <div class="hero-eyebrow">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>বই → অধ্যায় → ফাইল ও ছবি</span>
+                </div>
+                <h1>ICT বই ওয়ার্ক ম্যানেজমেন্ট ডাটাবেস</h1>
+                <p class="hero-desc">
+                    প্রতিটি ICT বই আলাদা ফোল্ডারে এবং ভেতরে অধ্যায়ভিত্তিক ডকুমেন্ট, মাস্টার ZIP ও ছবির গ্যালারি সাজানো আছে। নিচ থেকে যেকোনো বই নির্বাচন করুন।
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <span class="stat-value" id="stat-total-books">0</span>
+                        <span class="stat-label">মোট বই ফোল্ডার</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="stat-auth-state">লক করা</span>
+                        <span class="stat-label">২৪ ঘণ্টা সেশন</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">২ ধাপ</span>
+                        <span class="stat-label">বই → অধ্যায় কাঠামো</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manager Profile Card on Home -->
+            <aside class="hero-profile-card">
+                <div class="profile-card-head">
+                    <div class="avatar-lg">SI</div>
+                    <div class="profile-identity">
+                        <span class="profile-role-badge">বই সমন্বয়কারী</span>
+                        <h2>MD Sifatul Islam</h2>
+                        <span class="profile-id-tag"><i class="fa-solid fa-id-badge"></i> TRSP ID - 860</span>
+                    </div>
+                </div>
+                <div class="profile-contact-row">
+                    <div class="contact-item">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <div>
+                            <span class="contact-label">Phone / WhatsApp</span>
+                            <span class="contact-value">01914510064</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <a class="btn-whatsapp" href="https://wa.me/8801914510064" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a class="btn-outline" href="tel:01914510064">
+                        <i class="fa-solid fa-phone"></i> কল করুন
+                    </a>
+                    <button id="copy-phone-home-btn" class="btn-outline icon-only" type="button" title="নম্বর কপি করুন" aria-label="নম্বর কপি করুন">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Books Grid Section -->
+        <div class="section-header">
+            <div>
+                <h2>বইসমূহের তালিকা</h2>
+                <p class="section-sub">যেকোনো বইয়ের ফোল্ডারে ক্লিক করে অধ্যায়ভিত্তিক ফাইল দেখুন</p>
+            </div>
+            <div class="section-tools">
+                <span id="books-count-label" class="count-chip">লোড হচ্ছে...</span>
+            </div>
+        </div>
+
+        <div id="books-grid" class="books-grid">
+            <!-- Book cards injected via JS -->
+        </div>
+    </section>
+
+    <!-- VIEW 2: BOOK WORKSPACE (SIDEBAR CHAPTERS + CHAPTER CONTENT) -->
+    <div id="workspace-view" class="workspace-view" hidden>
+        <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+        <aside id="chapter-sidebar" class="sidebar">
+            <div class="sidebar-top">
+                <button id="back-to-books-btn" class="back-books-btn" type="button">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>সকল বই দেখুন</span>
+                </button>
+                <div class="active-book-banner">
+                    <span class="active-book-label">নির্বাচিত বই</span>
+                    <h2 id="sidebar-book-title">বইয়ের নাম</h2>
+                    <span id="sidebar-chapter-count" class="sidebar-count">০টি অধ্যায়</span>
+                </div>
+            </div>
+
+            <div class="sidebar-chapters-wrap">
+                <div class="sidebar-section-title">অধ্যায়সমূহ</div>
+                <ul id="chapter-list" class="chapter-list">
+                    <!-- Chapters injected via JS -->
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-profile-mini" id="sidebar-profile-trigger" role="button" tabindex="0">
+                    <div class="avatar-sm">SI</div>
+                    <div class="mini-info">
+                        <div class="mini-name">MD Sifatul Islam</div>
+                        <div class="mini-meta">TRSP ID - 860 • 01914510064</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right mini-arrow"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <!-- Book-level Root Files (if any exist directly inside Book folder) -->
+            <section id="book-root-files-section" class="book-root-section" hidden>
+                <div class="block-heading">
+                    <h3><i class="fa-solid fa-box-archive"></i> বইয়ের মূল ফাইলসমূহ</h3>
+                    <span id="book-root-count" class="count-chip">0</span>
+                </div>
+                <ul id="book-root-files-list" class="doc-list"></ul>
+            </section>
+
+            <!-- Chapter Empty State -->
+            <div id="chapter-placeholder" class="empty-state">
+                <div class="empty-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+                <h2 id="placeholder-book-name">একটি অধ্যায় নির্বাচন করুন</h2>
+                <p>বাম পাশের তালিকা থেকে যেকোনো অধ্যায় ক্লিক করলে সেই অধ্যায়ের ডকুমেন্ট, মাস্টার ZIP এবং ছবির গ্যালারি এখানে দেখা যাবে।</p>
+            </div>
+
+            <!-- Active Chapter Content -->
+            <div id="assets-container" hidden>
+                <div class="chapter-header-card">
+                    <div>
+                        <span class="chapter-eyebrow" id="chapter-book-label">বই</span>
+                        <h1 id="chapter-title">অধ্যায়ের নাম</h1>
+                    </div>
+                    <div class="chapter-quick-stats">
+                        <span class="mini-stat"><i class="fa-solid fa-file-lines"></i> <span id="chapter-doc-count">0</span> ফাইল</span>
+                        <span class="mini-stat"><i class="fa-solid fa-images"></i> <span id="chapter-img-count">0</span> ছবি</span>
+                    </div>
+                </div>
+
+                <!-- File Type Filter Pills -->
+                <div class="filter-bar" id="file-filter-bar">
+                    <button class="filter-pill active" data-filter="all" type="button">সব ফাইল</button>
+                    <button class="filter-pill" data-filter="master" type="button">মাস্টার ZIP</button>
+                    <button class="filter-pill" data-filter="pdf" type="button">PDF</button>
+                    <button class="filter-pill" data-filter="word" type="button">Word</button>
+                    <button class="filter-pill" data-filter="design" type="button">Design (.ai/.psd)</button>
+                    <button class="filter-pill" data-filter="code" type="button">Code / অন্যান্য</button>
+                </div>
+
+                <div class="block-heading">
+                    <h3><i class="fa-solid fa-folder-open"></i> ডকুমেন্ট এবং সোর্স ফাইল</h3>
+                </div>
+                <ul id="document-list" class="doc-list">
+                    <!-- Docs injected via JS -->
+                </ul>
+
+                <div class="block-heading">
+                    <h3><i class="fa-solid fa-images"></i> ছবি গ্যালারি</h3>
+                </div>
+                <div id="image-gallery" class="gallery">
+                    <!-- Images injected via JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL 1: PASSWORD AUTHENTICATION -->
+    <div id="auth-modal" class="modal-overlay" hidden>
+        <div class="modal-card auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+            <button id="auth-close-btn" class="modal-close" type="button" aria-label="বন্ধ করুন">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-icon-circle">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2 id="auth-modal-title">অ্যাক্সেস পাসওয়ার্ড দিন</h2>
+            <p class="modal-desc">বই এবং অধ্যায়গুলোর ফাইল দেখতে পাসওয়ার্ড দিন। একবার লগইন করলে ২৪ ঘণ্টা অ্যাক্সেস থাকবে।</p>
+            <form id="auth-form" class="auth-form">
+                <div class="password-input-wrap">
+                    <input id="auth-password-input" type="password" placeholder="পাসওয়ার্ড লিখুন..." autocomplete="current-password" required>
+                    <button id="toggle-pw-vis" class="pw-vis-btn" type="button" aria-label="পাসওয়ার্ড দেখুন">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+                <p id="auth-error-msg" class="auth-error" hidden>ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।</p>
+                <button type="submit" class="btn-primary full-width">
+                    <i class="fa-solid fa-unlock"></i> আনলক করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: PROFILE DETAILS -->
+    <div id="profile-modal" class="modal-overlay" hidden>
+        <div class="modal-card profile-modal-card" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+            <button id="profile-close-btn" class="modal-close" type="button" aria-label="বন্ধ করুন">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="profile-modal-banner"></div>
+            <div class="profile-modal-body">
+                <div class="avatar-xl">SI</div>
+                <h2 id="profile-modal-title">MD Sifatul Islam</h2>
+                <p class="profile-modal-subtitle">ICT Books Work Management Coordinator</p>
+
+                <div class="profile-details-list">
+                    <div class="detail-row">
+                        <span class="detail-icon"><i class="fa-solid fa-id-card"></i></span>
+                        <div class="detail-content">
+                            <span class="detail-label">TRSP ID</span>
+                            <span class="detail-value">TRSP ID - 860</span>
+                        </div>
+                        <button class="mini-copy-btn" data-copy="TRSP ID - 860" type="button" title="কপি করুন">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-icon whatsapp"><i class="fa-brands fa-whatsapp"></i></span>
+                        <div class="detail-content">
+                            <span class="detail-label">Phone / WhatsApp</span>
+                            <span class="detail-value">01914510064</span>
+                        </div>
+                        <button class="mini-copy-btn" data-copy="01914510064" type="button" title="কপি করুন">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-modal-actions">
+                    <a class="btn-whatsapp" href="https://wa.me/8801914510064" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp মেসেজ
+                    </a>
+                    <a class="btn-primary" href="tel:01914510064">
+                        <i class="fa-solid fa-phone"></i> সরাসরি কল
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: IMAGE LIGHTBOX -->
+    <div id="lightbox-modal" class="modal-overlay lightbox-overlay" hidden>
+        <div class="lightbox-card" role="dialog" aria-modal="true" aria-label="ছবি প্রিভিউ">
+            <div class="lightbox-header">
+                <span id="lightbox-filename" class="lightbox-title">image.png</span>
+                <div class="lightbox-actions">
+                    <button id="lightbox-copy-btn" class="action-pill" type="button">
+                        <i class="fa-regular fa-copy"></i> ছবি কপি
+                    </button>
+                    <a id="lightbox-download-btn" class="action-pill" href="#" download target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-download"></i> ডাউনলোড
+                    </a>
+                    <button id="lightbox-close-btn" class="icon-btn" type="button" aria-label="বন্ধ করুন">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lightbox-body">
+                <img id="lightbox-img" src="" alt="Preview">
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
