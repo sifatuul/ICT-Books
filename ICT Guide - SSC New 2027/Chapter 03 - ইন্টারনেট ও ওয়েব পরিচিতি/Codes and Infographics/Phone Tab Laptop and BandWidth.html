@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিক্ষায় ডিভাইস তুলনা ও ব্যান্ডউইডথ — ShurjoWeb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Regular'), local('ShurjoWeb-Regular'), local('ShurjoWeb'), local('Shurjo Regular'), local('Shurjo');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Semi Bold'), local('ShurjoWeb SemiBold'), local('ShurjoWeb-SemiBold'), local('ShurjoWeb-Semi-Bold'), local('Shurjo Semi Bold'), local('Shurjo SemiBold');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Bold'), local('ShurjoWeb-Bold'), local('Shurjo Bold'), local('Shurjo-Bold');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Utilitarian · Compact Flat-Vector Infographic (Topic 3: Device Scale + Bandwidth Pipe Metaphor) · ShurjoWeb Semi Bold & Bold, zero shadows, B&W print ready */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --border: #64748B;
+  --indigo: #3B4998;
+  --indigo-bg: #DCE4FF;
+  --emerald: #1E8E68;
+  --emerald-bg: #CEFAEA;
+  --amber: #E07A2E;
+  --amber-bg: #FDE9C4;
+  --crimson: #C92A3E;
+  --crimson-bg: #FFE4E8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'ShurjoWeb', 'Shurjo', 'Noto Serif Bengali', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.32;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px;
+  background: var(--paper);
+}
+
+/* Part 1: 3-Card Device Scale */
+.device-row {
+  display: grid;
+  grid-template-columns: 1fr 22px 1.08fr 22px 1fr;
+  gap: 4px;
+  align-items: stretch;
+  margin-bottom: 12px;
+}
+.flow-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 780px) {
+  .device-row { grid-template-columns: 1fr; gap: 10px; }
+  .flow-sep { display: none; }
+}
+
+.bento-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 10px 12px 13px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+.bento-card.best {
+  border: 2.5px solid var(--emerald);
+  background: #F6FEFA;
+}
+.corner-arc {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 90px;
+  height: 82px;
+  pointer-events: none;
+}
+.best-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--emerald);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.card-top {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 2px;
+  align-items: start;
+  margin-bottom: 4px;
+}
+.card-num {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 0.92;
+  margin-top: 2px;
+  padding-left: 4px;
+  text-align: left;
+  color: var(--indigo);
+}
+.c2 .card-num { color: var(--emerald); }
+.c3 .card-num { color: var(--amber); }
+
+.dev-art {
+  height: 82px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+}
+.c2 .dev-art { padding-top: 18px; }
+
+.card-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.18;
+  margin-bottom: 3px;
+}
+.card-sub {
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--ink2);
+  margin-bottom: 8px;
+  line-height: 1.28;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.tag {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--indigo-bg);
+  border: 1.4px solid var(--indigo);
+  border-radius: 999px;
+  padding: 2px 11px;
+  line-height: 1.3;
+}
+.c2 .tag { background: var(--emerald-bg); border-color: var(--emerald); }
+.c3 .tag { background: var(--amber-bg); border-color: var(--amber); }
+
+/* Part 2: Bandwidth Pipe Metaphor Card */
+.bw-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 13px 16px 15px;
+}
+.bw-head {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.bw-title {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.bw-sub {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink2);
+}
+
+.bw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 720px) {
+  .bw-grid { grid-template-columns: 1fr; }
+}
+
+.pipe-box {
+  border: 1.8px solid var(--crimson);
+  border-radius: 16px;
+  padding: 11px 13px 12px;
+  background: #FFF9FA;
+  text-align: center;
+}
+.pipe-box.fast {
+  border-color: var(--emerald);
+  background: #F4FDF9;
+}
+.pipe-label {
+  display: inline-block;
+  font-size: 18.5px;
+  font-weight: 700;
+  color: var(--crimson);
+  background: var(--crimson-bg);
+  border: 1.4px solid var(--crimson);
+  border-radius: 999px;
+  padding: 2px 14px;
+  margin-bottom: 10px;
+}
+.pipe-box.fast .pipe-label {
+  color: var(--emerald);
+  background: var(--emerald-bg);
+  border-color: var(--emerald);
+}
+.pipe-svg-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 74px;
+  margin-bottom: 8px;
+}
+.pipe-desc {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+@page { size: A4 landscape; margin: 8mm; }
+@media print {
+  .page { max-width: none; padding: 0; }
+  .bento-card, .bw-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <!-- Part 1: Device Comparison Scale -->
+  <section class="device-row">
+    <!-- 01 Smartphone -->
+    <article class="bento-card c1">
+      <svg class="corner-arc" viewBox="0 0 118 108" fill="none" aria-hidden="true">
+        <path d="M0 100 V22 C0 10 10 0 22 0 H112 L100 10 H24 C16 10 10 16 10 24 V88 Z" fill="#3B4998"/>
+      </svg>
+      <div class="card-top">
+        <div class="card-num">০১</div>
+        <div class="dev-art" aria-hidden="true">
+          <svg width="48" height="70" viewBox="0 0 48 70" fill="none">
+            <rect x="6" y="4" width="36" height="62" rx="6" fill="#DCE4FF" stroke="#0F172A" stroke-width="2.4"/>
+            <rect x="10" y="11" width="28" height="44" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+            <line x1="19" y1="7.5" x2="29" y2="7.5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="60.5" r="2.2" fill="#0F172A"/>
+            <line x1="15" y1="22" x2="33" y2="22" stroke="#3B4998" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="15" y1="29" x2="29" y2="29" stroke="#3B4998" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="15" y1="36" x2="25" y2="36" stroke="#3B4998" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2 class="card-title">স্মার্টফোন</h2>
+        <p class="card-sub">সহজে বহনযোগ্য, তবে স্ক্রিন ছোটো হওয়ায় পড়তে অসুবিধা।</p>
+        <div class="tag-row">
+          <span class="tag">স্ক্রিন ছোটো</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="flow-sep" aria-hidden="true">
+      <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
+        <path d="M3 12H15M11 7L17 12L11 17" stroke="#475569" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- 02 Tablet (Best for Education) -->
+    <article class="bento-card c2 best">
+      <svg class="corner-arc" viewBox="0 0 118 108" fill="none" aria-hidden="true">
+        <path d="M0 100 V22 C0 10 10 0 22 0 H112 L100 10 H24 C16 10 10 16 10 24 V88 Z" fill="#1E8E68"/>
+      </svg>
+      <span class="best-badge">★ শিক্ষার জন্য সেরা</span>
+      <div class="card-top">
+        <div class="card-num">০২</div>
+        <div class="dev-art" aria-hidden="true">
+          <svg width="78" height="62" viewBox="0 0 78 62" fill="none">
+            <rect x="4" y="4" width="70" height="54" rx="6" fill="#CEFAEA" stroke="#0F172A" stroke-width="2.4"/>
+            <rect x="10" y="9" width="54" height="44" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+            <circle cx="69" cy="31" r="2.2" fill="#0F172A"/>
+            <rect x="16" y="15" width="18" height="14" rx="2" fill="#CEFAEA" stroke="#1E8E68" stroke-width="1.8"/>
+            <line x1="39" y1="18" x2="58" y2="18" stroke="#1E8E68" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="39" y1="25" x2="55" y2="25" stroke="#1E8E68" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="16" y1="36" x2="58" y2="36" stroke="#1E8E68" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="16" y1="43" x2="46" y2="43" stroke="#1E8E68" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2 class="card-title">ট্যাবলেট</h2>
+        <p class="card-sub">ল্যাপটপ ও স্মার্টফোনের মাঝামাঝি—পড়াশোনায় সবচেয়ে উপযোগী।</p>
+        <div class="tag-row">
+          <span class="tag">মাঝামাঝি আকার</span>
+          <span class="tag">সহজে বহনযোগ্য</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="flow-sep" aria-hidden="true">
+      <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
+        <path d="M3 12H15M11 7L17 12L11 17" stroke="#475569" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- 03 Laptop -->
+    <article class="bento-card c3">
+      <svg class="corner-arc" viewBox="0 0 118 108" fill="none" aria-hidden="true">
+        <path d="M0 100 V22 C0 10 10 0 22 0 H112 L100 10 H24 C16 10 10 16 10 24 V88 Z" fill="#E07A2E"/>
+      </svg>
+      <div class="card-top">
+        <div class="card-num">০৩</div>
+        <div class="dev-art" aria-hidden="true">
+          <svg width="102" height="66" viewBox="0 0 102 66" fill="none">
+            <rect x="14" y="6" width="74" height="46" rx="4" fill="#FDE9C4" stroke="#0F172A" stroke-width="2.4"/>
+            <rect x="19" y="11" width="64" height="36" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+            <path d="M4 52H98L94 60H8L4 52Z" fill="#FDE9C4" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="42" y1="56" x2="60" y2="56" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <line x1="26" y1="21" x2="74" y2="21" stroke="#E07A2E" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="26" y1="29" x2="64" y2="29" stroke="#E07A2E" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="26" y1="37" x2="54" y2="37" stroke="#E07A2E" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2 class="card-title">ল্যাপটপ</h2>
+        <p class="card-sub">সব কাজের জন্য কার্যকর, তবে বহন করা ও খরচ তুলনামূলক বেশি।</p>
+        <div class="tag-row">
+          <span class="tag">বহন ও খরচ বেশি</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Part 2: Bandwidth Pipe Metaphor -->
+  <section class="bw-card">
+    <div class="bw-head">
+      <h2 class="bw-title">ব্যান্ডউইডথ (Bandwidth) — ডেটা আদান-প্রদানের গতি</h2>
+      <p class="bw-sub">পাইপ যত চওড়া হয়, পানি যেমন তত দ্রুত যায়—ব্যান্ডউইডথ বেশি হলে ডেটাও তত দ্রুত আদান-প্রদান হয়।</p>
+    </div>
+
+    <div class="bw-grid">
+      <!-- Low Bandwidth: Narrow Pipe -->
+      <div class="pipe-box">
+        <span class="pipe-label">কম ব্যান্ডউইডথ (সরু পাইপ)</span>
+        <div class="pipe-svg-wrap" aria-hidden="true">
+          <svg width="340" height="66" viewBox="0 0 340 66" fill="none">
+            <!-- Pipe flanges -->
+            <rect x="14" y="15" width="12" height="36" rx="3" fill="#FFE4E8" stroke="#0F172A" stroke-width="2.2"/>
+            <rect x="252" y="15" width="12" height="36" rx="3" fill="#FFE4E8" stroke="#0F172A" stroke-width="2.2"/>
+            <!-- Narrow Pipe body -->
+            <rect x="26" y="22" width="226" height="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+            <!-- Slow jammed data packets -->
+            <rect x="44" y="27" width="28" height="12" rx="4" fill="#C92A3E"/>
+            <rect x="92" y="27" width="28" height="12" rx="4" fill="#C92A3E"/>
+            <rect x="140" y="27" width="28" height="12" rx="4" fill="#C92A3E"/>
+            <path d="M188 33H228M220 27L229 33L220 39" stroke="#C92A3E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Buffering / Pause indicator -->
+            <circle cx="304" cy="33" r="20" fill="#FFE4E8" stroke="#C92A3E" stroke-width="2.4"/>
+            <rect x="296" y="24" width="5.5" height="18" rx="1.5" fill="#C92A3E"/>
+            <rect x="306.5" y="24" width="5.5" height="18" rx="1.5" fill="#C92A3E"/>
+          </svg>
+        </div>
+        <p class="pipe-desc">ডেটা ধীরগতির হয়—অনলাইন ক্লাস বা ভিডিও বারবার আটকে যায়।</p>
+      </div>
+
+      <!-- High Bandwidth: Wide Pipe -->
+      <div class="pipe-box fast">
+        <span class="pipe-label">বেশি ব্যান্ডউইডথ (চওড়া পাইপ)</span>
+        <div class="pipe-svg-wrap" aria-hidden="true">
+          <svg width="340" height="66" viewBox="0 0 340 66" fill="none">
+            <!-- Pipe flanges -->
+            <rect x="14" y="4" width="12" height="58" rx="3" fill="#CEFAEA" stroke="#0F172A" stroke-width="2.2"/>
+            <rect x="252" y="4" width="12" height="58" rx="3" fill="#CEFAEA" stroke="#0F172A" stroke-width="2.2"/>
+            <!-- Wide Pipe body -->
+            <rect x="26" y="10" width="226" height="46" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+            <!-- 3 parallel fast streams of data packets -->
+            <rect x="40" y="16" width="32" height="9" rx="4" fill="#1E8E68"/>
+            <rect x="84" y="16" width="32" height="9" rx="4" fill="#1E8E68"/>
+            <rect x="128" y="16" width="32" height="9" rx="4" fill="#1E8E68"/>
+            <path d="M174 20.5H230M222 15.5L231 20.5L222 25.5" stroke="#1E8E68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="52" y="28.5" width="32" height="9" rx="4" fill="#1E8E68"/>
+            <rect x="96" y="28.5" width="32" height="9" rx="4" fill="#1E8E68"/>
+            <rect x="140" y="28.5" width="32" height="9" rx="4" fill="#1E8E68"/>
+            <path d="M186 33H238M230 28L239 33L230 38" stroke="#1E8E68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="40" y="41" width="32" height="9" rx="4" fill="#1E8E68"/>
+            <rect x="84" y="41" width="32" height="9" rx="4" fill="#1E8E68"/>
+            <rect x="128" y="41" width="32" height="9" rx="4" fill="#1E8E68"/>
+            <path d="M174 45.5H230M222 40.5L231 45.5L222 50.5" stroke="#1E8E68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Smooth Play indicator -->
+            <circle cx="304" cy="33" r="20" fill="#CEFAEA" stroke="#1E8E68" stroke-width="2.4"/>
+            <polygon points="298,23 316,33 298,43" fill="#1E8E68"/>
+          </svg>
+        </div>
+        <p class="pipe-desc">দ্রুত ডেটা প্রবাহ—মসৃণভাবে ভিডিও ক্লাস দেখা ও ডাউনলোড করা যায়।</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

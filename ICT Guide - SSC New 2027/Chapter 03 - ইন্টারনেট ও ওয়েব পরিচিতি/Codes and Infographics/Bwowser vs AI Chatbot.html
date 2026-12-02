@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>একই প্রশ্নে কে কী করে? — ব্রাউজার, Google বনাম Gemini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Regular'), local('ShurjoWeb-Regular'), local('ShurjoWeb'), local('Shurjo Regular'), local('Shurjo');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Semi Bold'), local('ShurjoWeb SemiBold'), local('ShurjoWeb-SemiBold'), local('ShurjoWeb-Semi-Bold'), local('Shurjo Semi Bold'), local('Shurjo SemiBold');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Bold'), local('ShurjoWeb-Bold'), local('Shurjo Bold'), local('Shurjo-Bold');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Utilitarian · Visual Comparison Mockup (Browser Shell -> Google Search vs Gemini AI) · ShurjoWeb Semi Bold & Bold, pure flat vector, zero shadows, B&W print ready */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --border: #64748B;
+  --indigo: #3B4998;
+  --indigo-bg: #DCE4FF;
+  --emerald: #1E8E68;
+  --emerald-bg: #CEFAEA;
+  --crimson: #C92A3E;
+  --crimson-bg: #FFD8DE;
+  --soft-bg: #F8FAFC;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'ShurjoWeb', 'Shurjo', 'Noto Serif Bengali', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.32;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px;
+  background: var(--paper);
+}
+
+/* Outer Browser Window Frame (Shows Browser wraps both!) */
+.browser-shell {
+  border: 2.2px solid var(--indigo);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.browser-topbar {
+  background: var(--indigo-bg);
+  border-bottom: 2px solid var(--indigo);
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.win-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: #FFFFFF;
+}
+.dot.d1 { background: #C92A3E; border-color: #C92A3E; }
+.dot.d2 { background: #E07A2E; border-color: #E07A2E; }
+.dot.d3 { background: #1E8E68; border-color: #1E8E68; }
+
+.browser-label {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.question-pill {
+  font-size: 18px;
+  font-weight: 700;
+  background: #FFFFFF;
+  color: var(--indigo);
+  border: 1.6px solid var(--indigo);
+  border-radius: 999px;
+  padding: 2px 14px;
+}
+
+/* Split Comparison Area */
+.split-body {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr 38px 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+@media (max-width: 760px) {
+  .split-body { grid-template-columns: 1fr; gap: 12px; }
+  .vs-mid { display: none; }
+}
+
+.vs-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.vs-line {
+  width: 2px;
+  flex: 1;
+  background: #CBD5E1;
+}
+.vs-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+  letter-spacing: 0.04em;
+}
+
+/* Individual Panel (Google vs Gemini) */
+.panel {
+  border: 2px solid var(--emerald);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+}
+.panel.gemini-panel {
+  border-color: var(--crimson);
+}
+
+.panel-head {
+  background: var(--emerald-bg);
+  border-bottom: 1.8px solid var(--emerald);
+  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gemini-panel .panel-head {
+  background: var(--crimson-bg);
+  border-bottom-color: var(--crimson);
+}
+.panel-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.url-chip {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1.4px solid var(--emerald);
+  border-radius: 999px;
+  padding: 1px 10px;
+}
+.gemini-panel .url-chip {
+  border-color: var(--crimson);
+}
+
+.panel-content {
+  padding: 12px 13px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Google Search UI Mockup */
+.g-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.8px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 13px;
+  background: var(--soft-bg);
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.g-results {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.g-item {
+  border: 1.4px solid #CBD5E1;
+  border-left: 4px solid var(--emerald);
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: #FFFFFF;
+  text-align: left;
+}
+.g-url {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--emerald);
+  margin-bottom: 1px;
+}
+.g-link {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--indigo);
+  text-decoration: underline;
+  line-height: 1.22;
+}
+.g-snip {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink2);
+  margin-top: 2px;
+}
+
+/* Gemini Chat UI Mockup */
+.chat-user-row {
+  display: flex;
+  justify-content: flex-end;
+}
+.chat-user-bubble {
+  background: var(--indigo-bg);
+  border: 1.6px solid var(--indigo);
+  border-radius: 14px 14px 3px 14px;
+  padding: 6px 13px;
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.chat-ai-box {
+  border: 1.6px solid var(--crimson);
+  border-radius: 14px 14px 14px 3px;
+  padding: 10px 12px;
+  background: #FFF9FA;
+  text-align: left;
+  flex: 1;
+}
+.ai-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--crimson);
+}
+.ai-reply-text {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.38;
+}
+.ai-points {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1.4px dashed #F1A7B1;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink2);
+}
+
+/* Bottom Result Summary Bar */
+.panel-foot {
+  background: #F0FDF8;
+  border-top: 1.8px solid var(--emerald);
+  padding: 8px 12px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+.gemini-panel .panel-foot {
+  background: #FFF2F4;
+  border-top-color: var(--crimson);
+}
+
+@page { size: A4 landscape; margin: 8mm; }
+@media print {
+  .page { max-width: none; padding: 0; }
+  .browser-shell { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="browser-shell">
+    <!-- Browser Top Chrome Bar -->
+    <header class="browser-topbar">
+      <div class="browser-label">
+        <span class="win-dots" aria-hidden="true">
+          <span class="dot d1"></span>
+          <span class="dot d2"></span>
+          <span class="dot d3"></span>
+        </span>
+        <span>ওয়েব ব্রাউজার (যেমন: Chrome) — যার ভেতরে দুটি কাজই চলছে</span>
+      </div>
+      <span class="question-pill">একই প্রশ্ন: “সালোকসংশ্লেষণ কী?”</span>
+    </header>
+
+    <!-- Side-by-Side Comparison -->
+    <div class="split-body">
+      <!-- LEFT: Google Search Engine -->
+      <article class="panel">
+        <div class="panel-head">
+          <span class="panel-title">সার্চ ইঞ্জিন (Google)</span>
+          <span class="url-chip">google.com</span>
+        </div>
+
+        <div class="panel-content">
+          <div class="g-search-bar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" stroke="#1E8E68" stroke-width="2.5"/>
+              <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#1E8E68" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span>সালোকসংশ্লেষণ কী?</span>
+          </div>
+
+          <div class="g-results">
+            <div class="g-item">
+              <div class="g-url">bn.wikipedia.org › wiki › সালোকসংশ্লেষণ</div>
+              <div class="g-link">সালোকসংশ্লেষণ — উইকিপিডিয়া</div>
+              <div class="g-snip">সবুজ উদ্ভিদের খাদ্য তৈরির জৈব-রাসায়নিক প্রক্রিয়া...</div>
+            </div>
+
+            <div class="g-item">
+              <div class="g-url">www.shikkhok.com › biology › chapter-4</div>
+              <div class="g-link">সালোকসংশ্লেষণ কাকে বলে? সহজ ব্যাখ্যা ও সমীকরণ</div>
+              <div class="g-snip">সূর্যালোক ও ক্লোরোফিলের উপস্থিতিতে শর্করা তৈরি...</div>
+            </div>
+
+            <div class="g-item">
+              <div class="g-url">www.youtube.com › watch › photosynthesis</div>
+              <div class="g-link">সালোকসংশ্লেষণ প্রক্রিয়া — ভিডিও ক্লাস (নবম-দশম)</div>
+              <div class="g-snip">সহজ অ্যানিমেশনের মাধ্যমে পুরো প্রক্রিয়াটি দেখো...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-foot">ফলাফল: অনেকগুলো ওয়েবসাইটের লিংকের তালিকা দেখায়।</div>
+      </article>
+
+      <!-- Center VS -->
+      <div class="vs-mid" aria-hidden="true">
+        <span class="vs-line"></span>
+        <span class="vs-circle">VS</span>
+        <span class="vs-line"></span>
+      </div>
+
+      <!-- RIGHT: Gemini AI Chatbot -->
+      <article class="panel gemini-panel">
+        <div class="panel-head">
+          <span class="panel-title">AI চ্যাটবট (Gemini)</span>
+          <span class="url-chip">gemini.google.com</span>
+        </div>
+
+        <div class="panel-content">
+          <div class="chat-user-row">
+            <div class="chat-user-bubble">সালোকসংশ্লেষণ কী?</div>
+          </div>
+
+          <div class="chat-ai-box">
+            <div class="ai-badge-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="#C92A3E"/>
+              </svg>
+              <span>Gemini (সরাসরি উত্তর)</span>
+            </div>
+            <p class="ai-reply-text">
+              সালোকসংশ্লেষণ হলো এমন একটি প্রক্রিয়া, যার মাধ্যমে সবুজ উদ্ভিদ সূর্যালোকের উপস্থিতিতে পানি ও কার্বন ডাই-অক্সাইড ব্যবহার করে নিজের খাদ্য (শর্করা) তৈরি করে এবং অক্সিজেন ত্যাগ করে।
+            </p>
+            <div class="ai-points">
+              • প্রয়োজনীয় উপাদান: সূর্যালোক, ক্লোরোফিল, পানি ও CO₂<br>
+              • উৎপন্ন হয়: শর্করা জাতীয় খাদ্য ও অক্সিজেন (O₂)
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-foot">ফলাফল: লিংক না দেখিয়ে সরাসরি সহজ ভাষায় উত্তর বুঝিয়ে দেয়।</div>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>
