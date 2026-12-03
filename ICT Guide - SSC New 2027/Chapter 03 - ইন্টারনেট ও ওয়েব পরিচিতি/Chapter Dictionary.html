@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অধ্যায়-৩: Chapter Dictionary (Book Theme · Compact &amp; Proofread)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Regular'), local('ShurjoWeb-Regular'), local('ShurjoWeb'), local('Shurjo Regular'), local('Shurjo');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Bold'), local('ShurjoWeb-Bold'), local('Shurjo Bold'), local('Shurjo-Bold');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Kalpurush';
+  src: local('Kalpurush'), local('Kalpurush Regular'), local('Kalpurush-Regular');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* TRSP Book Theme · Compact Chapter Dictionary (30 Terms) · ShurjoWeb -> Noto Serif Bengali -> Kalpurush · Deep Yellow Proofread Highlighting */
+:root {
+  --paper: #FFFFFF;
+  --ink: #000000;
+  --border: #111111;
+  --th-bg: #E2E2E2;
+  --hl-deep: #FDE047;
+  --hl-row: #FEF08A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'ShurjoWeb', 'Noto Serif Bengali', 'Kalpurush', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.38;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 20px 22px;
+  background: var(--paper);
+}
+
+/* Book Running Header */
+.book-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.8px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 11px;
+}
+.book-chp { font-size: 16px; font-weight: 700; }
+.book-sec { font-size: 15px; font-weight: 700; }
+
+/* TRSP Dark Banner Header */
+.dict-banner {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 10px;
+  border: 1.8px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.nib-box {
+  width: 52px;
+  background: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid #FFFFFF;
+  flex-shrink: 0;
+}
+.banner-title {
+  flex: 1;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+}
+
+/* দৃষ্টি আকর্ষণ Notice */
+.notice-wrap {
+  text-align: center;
+  margin-bottom: 11px;
+}
+.notice-pill {
+  display: inline-block;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 1px 16px;
+  border-radius: 4px 4px 0 0;
+}
+.notice-box {
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  background: #FFFFFF;
+}
+
+/* Compact 3-Column Dictionary Table */
+.dict-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.8px solid var(--border);
+  background: #FFFFFF;
+}
+.dict-table th {
+  background: var(--th-bg);
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 6px 8px;
+  border: 1.4px solid var(--border);
+}
+.dict-table td {
+  border: 1.2px solid var(--border);
+  padding: 5px 8px;
+  vertical-align: middle;
+  font-size: 14.8px;
+  line-height: 1.38;
+  color: var(--ink);
+}
+.col-term {
+  width: 19%;
+  background: #FAFAFA;
+}
+.term-bn {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.term-en {
+  font-style: italic;
+  font-size: 13px;
+  color: #222222;
+  margin-top: 1px;
+  line-height: 1.25;
+}
+.col-def {
+  width: 66%;
+  text-align: left;
+}
+.col-page {
+  width: 15%;
+  text-align: center;
+  font-size: 13.8px;
+  font-weight: 400;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* Deep Yellow Proofread Highlights */
+mark {
+  background: var(--hl-deep);
+  color: #000000;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+tr.row-new td {
+  background: var(--hl-row) !important;
+}
+.proof-tag {
+  display: inline-block;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #FACC15;
+  color: #000000;
+  border: 1px solid #854D0E;
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-left: 3px;
+  vertical-align: middle;
+  line-height: 1.3;
+}
+.proof-tag.upd {
+  background: #FDE047;
+}
+
+/* Book Footer */
+.book-footer {
+  margin-top: 10px;
+  padding-top: 5px;
+  border-top: 1.4px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  .page { max-width: none; padding: 0; }
+  .dict-table tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="book-header">
+    <span class="book-chp">অধ্যায়-৩: ইন্টারনেট ও ওয়েব পরিচিতি</span>
+    <span class="book-sec">Docx available at <b>bit.ly/ICT2027 </b>(Pass: ICT2027)</span>
+  </header>
+
+  <div class="dict-banner">
+    <div class="nib-box" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L16.5 11.5L14 19H10L7.5 11.5L12 2Z" fill="#FFFFFF"/>
+        <circle cx="12" cy="11.5" r="1.6" fill="#111111"/>
+        <line x1="12" y1="2" x2="12" y2="9.9" stroke="#111111" stroke-width="1.3"/>
+        <rect x="9.5" y="19.5" width="5" height="2.2" rx="0.6" fill="#FFFFFF"/>
+      </svg>
+    </div>
+    <div class="banner-title">CHAPTER DICTIONARY</div>
+  </div>
+
+  <section class="notice-wrap">
+    <div class="notice-pill">দৃষ্টি আকর্ষণ</div>
+    <div class="notice-box">
+      <mark>সংজ্ঞা ও পরিচিতিগুলো বহুনির্বাচনি প্রশ্নোত্তরের জন্য খুবই গুরুত্বপূর্ণ।</mark>
+    </div>
+  </section>
+
+  <table class="dict-table">
+    <thead>
+      <tr>
+        <th>পরিভাষা (Terms)</th>
+        <th>সংজ্ঞা / পরিচয়</th>
+        <th>পাঠ্যবইয়ের পৃষ্ঠা</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">অ্যানিমেশন</div><div class="term-en">(Animation) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">স্থিরচিত্র ব্যবহার করে চলমান চিত্র তৈরির চলচ্চিত্র নির্মাণ কৌশলকে অ্যানিমেশন বলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫২</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">আপলোড</div><div class="term-en">(Upload) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">আপলোড হচ্ছে স্থানীয় সিস্টেম হতে নেটওয়ার্ক <mark>বা ইন্টারনেটের</mark> সাহায্যে দূরবর্তী কোনো সিস্টেমে তথ্য পাঠানো।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৭</td>
+</tr>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">ই-পাব</div><div class="term-en">(E-PUB) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">যে ই-বুকগুলোতে পাঠকের নিজের নোট লেখা ও শব্দের অর্থ জানার বাড়তি সুবিধা থাকে, সেগুলোর বেশির ভাগই ই-পাব (E-PUB) ফরম্যাটে প্রকাশিত হয়।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৩</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ই-বুক</div><div class="term-en">(E-Book) </div></td>
+  <td class="col-def">ই-বুক বা ইলেকট্রনিক বুক (Electronic book) হলো মুদ্রিত বইয়ের ইলেকট্রনিক রূপ। যেহেতু এটি ইলেকট্রনিক মাধ্যমে প্রকাশিত হয়, সে কারণে এতে শব্দ, অ্যানিমেশন ইত্যাদিও জুড়ে দেওয়া যায়।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫২</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ই-বুক রিডার</div><div class="term-en">(E-Book Reader) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">ই-বুক রিডার বলতে মূলত ই-বুক পড়ার জন্য <mark>বিশেষ ধরনের ও</mark> সহজে ব্যবহারযোগ্য একটি ইলেকট্রনিক ডিভাইসকে বোঝায়। একে ই-বুক রিডার বা শুধু রিডারও বলা হয়। অ্যামাজন ডটকমের কিন্ডল সবচেয়ে জনপ্রিয় ই-বুক রিডার।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫২</td>
+</tr>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">ইন্টারনেট</div><div class="term-en">(Internet) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">বিশ্বব্যাপী বিস্তৃত যে নেটওয়ার্ক তার বা বেতার মাধ্যমে সারা বিশ্বের কম্পিউটার ও ডিভাইসগুলোকে সংযুক্ত করে তথ্য শেয়ার ও যোগাযোগের সুযোগ দেয়, তাকে ইন্টারনেট বলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫১</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ইউআরএল</div><div class="term-en">(URL) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def"><mark>কোনো ওয়েবসাইট বা</mark> ওয়েব পেজের <mark>পূর্ণাঙ্গ</mark> অ্যাড্রেসকে URL বা Uniform Resource Locator বলে। <mark>এর তিনটি অংশ থাকে: প্রোটোকলের নাম, হোস্টনেইম ও ফাইলের অবস্থানসহ নাম।</mark></td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৭, ৫৮</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">এইচটিটিপি</div><div class="term-en">(HTTP) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def"><mark>HTTP-এর পূর্ণরূপ Hyper Text Transfer Protocol।</mark> যে প্রোটোকল ওয়েব সার্ভার ও ওয়েব ক্লায়েন্টের মধ্যে <mark>ওয়েব পেজ বা</mark> ডেটা আদান-প্রদান করে, তাকে এইচটিটিপি (HTTP) বলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৬</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ওয়েব অ্যাড্রেস</div><div class="term-en">(Web Address) </div></td>
+  <td class="col-def">সুনির্দিষ্ট ও অদ্বিতীয় যে অ্যাড্রেসের সাহায্যে কোনো ওয়েবসাইটের পেজগুলোকে ওয়েব ব্রাউজারে খুঁজে বের করা যায়, তাকে ওয়েব অ্যাড্রেস বলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৭, ৫৮</td>
+</tr>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">ওয়েব ক্লায়েন্ট</div><div class="term-en">(Web Client) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">যে ব্যবহারকারী বা ব্রাউজার HTTP অথবা HTTPS প্রোটোকল ব্যবহার করে ওয়েব সার্ভারের কাছে তথ্য চেয়ে অনুরোধ (request) পাঠায়, তাকে ওয়েব ক্লায়েন্ট বলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৬</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ওয়েব পেজ</div><div class="term-en">(Web Page) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">ওয়েব পেজ হলো এক ধরনের ওয়েব ডকুমেন্ট, যা ইন্টারনেট ব্যবহারকারীদের দেখার জন্য <mark>ওয়ার্ল্ড ওয়াইড ওয়েব (WWW)-এর</mark> সার্ভারে রাখা হয় <mark>এবং সাধারণত HTML দ্বারা তৈরি করা হয়।</mark></td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৫</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ওয়েব পোর্টাল</div><div class="term-en">(Web Portal) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">ওয়েব পোর্টাল হচ্ছে একটি ওয়েবসাইটের মধ্যে বিভিন্ন লিংক, কনটেন্ট ও সার্ভিসের সংগ্রহ, যা <mark>ব্যবহারকারীদের</mark> তথ্য জানানোর জন্য <mark>সহজবোধ্যভাবে</mark> উপস্থাপন করা হয়। <mark>যেমন: বাংলাদেশ জাতীয় তথ্য বাতায়ন (www.bangladesh.gov.bd)।</mark></td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৫, ৫৬</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ওয়েব ব্রাউজার</div><div class="term-en">(Web Browser) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">ওয়েবসাইটগুলো ঘুরে দেখার জন্য তথা ওয়েব ব্রাউজ করার জন্য যে সফটওয়্যার ব্যবহার করা হয়, তাকে ওয়েব ব্রাউজার বলে। <mark>যেমন: Google Chrome, Firefox, Edge, Safari ও Opera।</mark></td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৭</td>
+</tr>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">ওয়েব ব্রাউজিং</div><div class="term-en">(Web Browsing) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">বিশ্বের বিভিন্ন দেশের ওয়েব সার্ভারে রাখা সংযোগযোগ্য ওয়েব পেজ বা WWW পরিদর্শন করাকে ওয়েব ব্রাউজিং বলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৭</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ওয়েব সার্ভার</div><div class="term-en">(Web Server) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">ওয়েব সার্ভার হলো <mark>এক বিশেষ ধরনের হার্ডওয়্যার ও সফটওয়্যার, যাতে</mark> ওয়েব পেজ বা ওয়েবসাইট সংরক্ষিত থাকে <mark>এবং যা একসঙ্গে অনেক ক্লায়েন্টকে সেবা প্রদান করতে পারে।</mark></td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৬</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ওয়েবসাইট</div><div class="term-en">(Website) </div></td>
+  <td class="col-def">একই ডোমেইনের অধীনে একাধিক ওয়েব পেজের সমষ্টিকে ওয়েবসাইট বলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৫</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">কপিরাইট আইন</div><div class="term-en">(Copyright Act) </div></td>
+  <td class="col-def">কপিরাইট আইন সৃজনশীল কর্মের স্রষ্টাকে নির্দিষ্ট সময় পর্যন্ত তার সৃষ্টকর্মের ওপর ‘মালিকানা’ বা স্বত্বাধিকার দেয়। ফলে, কোনো সৃষ্টকর্মের বাণিজ্যিক মূল্য থাকলে সেটি তার স্রষ্টাই পান, অন্যরা নন।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৫</td>
+</tr>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">AI চ্যাটবট</div><div class="term-en">(AI Chatbot) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">ইন্টারনেটের প্রাপ্ত তথ্য বিশ্লেষণ করে লিংকের বদলে সরাসরি গুছিয়ে উত্তর তৈরি করে। যেমন: ChatGPT, Claude, Gemini, Grok ও Microsoft Copilot।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৮</td>
+</tr>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">ক্লাউড কম্পিউটিং</div><div class="term-en">(Cloud Computing) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">যে প্রযুক্তিতে তথ্য, সফটওয়্যার বা স্টোরেজ নিজের কম্পিউটারে না রেখে ইন্টারনেটের মাধ্যমে দূরের সার্ভারে সংরক্ষণ ও ব্যবহার করা হয়। যেমন: Google Drive, Gmail, Netflix, YouTube।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৯</td>
+</tr>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">টিসিপি/আইপি</div><div class="term-en">(TCP/IP) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">TCP/IP (Transmission Control Protocol/Internet Protocol) হলো ইন্টারনেটে ব্যবহৃত একধরনের কমিউনিকেশন প্রোটোকল।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৬</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ডাউনলোড</div><div class="term-en">(Download) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">কম্পিউটার নেটওয়ার্কে ডাউনলোড হচ্ছে একটি দূরবর্তী সিস্টেম থেকে <mark>স্থানীয় সিস্টেম বা নিজস্ব ডিভাইসে</mark> তথ্য পাওয়ার <mark>ও সংরক্ষণের</mark> উপায়।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৬, ৫৭</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ডিজিটাল কনটেন্ট</div><div class="term-en">(Digital Content) </div></td>
+  <td class="col-def">কোনো কনটেন্ট বা বিষয়বস্তু যদি ডিজিটাল উপাত্ত আকারে বিরাজ করে, প্রকাশিত হয় কিংবা প্রেরিত বা গৃহীত হয়, তাহলে তাকে ডিজিটাল কনটেন্ট বলে। ডিজিটাল কনটেন্টকে প্রধান চারটি ভাগে ভাগ করা যায়। যথা: i. টেক্সট বা লিখিত কনটেন্ট, ii. ছবি, iii. শব্দ বা অডিও এবং iv. ভিডিও ও অ্যানিমেশন।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫১</td>
+</tr>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">ডিজিটাল টুইন</div><div class="term-en">(Digital Twin) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">বাস্তব জগতের কোনো ভৌত বস্তু (ইঞ্জিন, ভবন বা শহর) বা সিস্টেমের ভার্চুয়াল প্রতিরূপ বা ‘ডিজিটাল আয়না’, যা সেন্সর ও আইওটি (IoT)-এর মাধ্যমে সার্বক্ষণিক যুক্ত থাকে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৬১</td>
+</tr>
+<tr class="row-new">
+  <td class="col-term"><div class="term-bn">ডিজিটাল ফুটপ্রিন্ট</div><div class="term-en">(Digital Footprint) <span class="proof-tag">নতুন</span></div></td>
+  <td class="col-def">ইন্টারনেটে ছবি পোস্ট, ওয়েবসাইটে ঢোকা বা লাইক-কমেন্ট করার মাধ্যমে অনলাইনে যে স্থায়ী রেকর্ড তৈরি হয়, তাকে ডিজিটাল ফুটপ্রিন্ট বলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৯</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">পিডিএফ</div><div class="term-en">(PDF) </div></td>
+  <td class="col-def">পিডিএফ-এর পূর্ণরূপ হলো পোর্টেবল ডকুমেন্ট ফরম্যাট (Portable Document Format), যার সাহায্যে মুদ্রিত বইয়ের হুবহু প্রতিলিপি পড়া যায়।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫২</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ব্যান্ডউইডথ</div><div class="term-en">(Bandwidth) </div></td>
+  <td class="col-def">প্রতি একক সময়ে কোনো ডেটা চ্যানেল দিয়ে যে পরিমাণ ডেটা ট্রান্সফার হয়, তাকে ব্যান্ডউইডথ বলা হয়। ব্যান্ডউইডথের একক হলো bps। অর্থাৎ প্রতি সেকেন্ডে যে পরিমাণ বিট ট্রান্সফার করা যায়, তাকে ব্যান্ডউইডথ বলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৪</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">ভিডিও স্ট্রিমিং</div><div class="term-en">(Video Streaming) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def"><mark>ইন্টারনেটে কোনো ঘটনার ভিডিও সরাসরি প্রচারিত হওয়াকে</mark> ভিডিও স্ট্রিমিং বলে। এটি ভিডিও <mark>ও অ্যানিমেশন</mark> কনটেন্টের আওতাভুক্ত।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫২</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">সার্চ ইঞ্জিন</div><div class="term-en">(Search Engine) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">ইন্টারনেটের যেকোনো তথ্য, ছবি, ভিডিও প্রভৃতি খুঁজে বের করার <mark>সফটওয়্যার টুল</mark> হলো সার্চ ইঞ্জিন। <mark>এটি কোটি কোটি ওয়েবসাইট ইনডেক্স করে রাখে এবং সার্চ করলে সংশ্লিষ্ট ওয়েবসাইটের তালিকা (Links) দেখায়। যেমন: Google, Yahoo, Bing, MSN ইত্যাদি।</mark></td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৮</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">স্মার্ট ই-বুক</div><div class="term-en">(Smart E-Book) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">স্মার্ট ই-বুক হলো একটি ইন্টারঅ্যাকটিভ <mark>ও মাল্টিমিডিয়া সমৃদ্ধ</mark> ডিজিটাল বই, যাতে লিখিত অংশ ছাড়াও অডিও, ভিডিও, অ্যানিমেশন, <mark>কুইজ ও ত্রিমাত্রিক ছবি</mark> যুক্ত থাকে। তবে, অনেক ক্ষেত্রে নির্মাতারা এ সকল ই-বুক এমন ফরম্যাটে তৈরি করেন, যা কেবল নির্দিষ্ট হার্ডওয়্যার বা ডিভাইসে চলে।</td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৩</td>
+</tr>
+<tr>
+  <td class="col-term"><div class="term-bn">হোম পেজ</div><div class="term-en">(Home Page) <span class="proof-tag upd">আপডেট</span></div></td>
+  <td class="col-def">ওয়েবসাইটে প্রথম ঢুকলে যে পেজটি প্রদর্শিত হয়, তাকে হোম পেজ বলে। <mark>এটি সাধারণত স্টার্ট পেজ (Start page)-এ সেট করা থাকে।</mark></td>
+  <td class="col-page">পাঠ্যবই পৃষ্ঠা-৫৮</td>
+</tr>
+    </tbody>
+  </table>
+
+  <footer class="book-footer">
+    <span>The Royal Scientific Publications Ltd.</span>
+    <span>অধ্যায়-৩ · Chapter Dictionary</span>
+  </footer>
+</main>
+</body>
+</html>
