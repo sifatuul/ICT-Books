@@ -7,7 +7,7 @@ const CONFIG = {
     BRANCH: 'main',
     ACCESS_PASSWORD: 'ICT2027',     // <-- অ্যাক্সেস পাসওয়ার্ড
     AUTH_DURATION_MS: 24 * 60 * 60 * 1000, // 24 hours
-    CACHE_PREFIX: 'ict_books_v2_',
+    CACHE_PREFIX: 'ict_books_v3_',
     IGNORED_FOLDERS: [
         'css', 'js', 'assets', 'img', 'images', '.github', '.vscode', 'node_modules'
     ],
@@ -100,6 +100,9 @@ const els = {
     fileFilterBar: document.getElementById('file-filter-bar'),
     documentList: document.getElementById('document-list'),
     imageGallery: document.getElementById('image-gallery'),
+    otherFoldersSection: document.getElementById('other-folders-section'),
+    otherFoldersCount: document.getElementById('other-folders-count'),
+    otherFoldersContainer: document.getElementById('other-folders-container'),
 
     // Auth Modal
     authModal: document.getElementById('auth-modal'),
@@ -433,6 +436,8 @@ async function loadChapterContents(chapter, forceRefresh = false) {
     els.chapterTitle.textContent = chapter.name;
     els.documentList.innerHTML = '<li class="status-card"><i class="fa-solid fa-spinner fa-spin"></i> ফাইল স্ক্যান করা হচ্ছে...</li>';
     els.imageGallery.innerHTML = '<div class="status-card"><i class="fa-solid fa-spinner fa-spin"></i> ছবির ফোল্ডার স্ক্যান করা হচ্ছে...</div>';
+    els.otherFoldersSection.hidden = true;
+    els.otherFoldersContainer.innerHTML = '';
 
     const cacheKey = `chapter_${chapter.path}`;
     if (!forceRefresh) {
@@ -467,6 +472,7 @@ async function loadChapterContents(chapter, forceRefresh = false) {
         });
 
         const imageFolders = [];
+        const otherFolders = [];
         if (directImages.length > 0) {
             imageFolders.push({ folderName: 'অধ্যায়ের সরাসরি ছবিসমূহ', images: directImages });
         }
@@ -475,11 +481,47 @@ async function loadChapterContents(chapter, forceRefresh = false) {
             const dirRes = await fetch(`${API_BASE}/${encodeRepoPath(dir.path)}`);
             if (!dirRes.ok) continue;
             const dirContents = await dirRes.json();
-            const imgs = dirContents
-                .filter(item => item.type === 'file' && imageRegex.test(item.name))
-                .map(item => ({ name: item.name, path: item.path }));
+
+            const imgs = [];
+            const miscFiles = [];
+            const nestedDirs = [];
+
+            dirContents.forEach(item => {
+                if (item.type === 'file' && !item.name.startsWith('.')) {
+                    if (imageRegex.test(item.name)) {
+                        imgs.push({ name: item.name, path: item.path });
+                    } else {
+                        miscFiles.push({ name: item.name, path: item.path, size: item.size || 0 });
+                    }
+                } else if (item.type === 'dir' && !item.name.startsWith('.')) {
+                    nestedDirs.push(item);
+                }
+            });
+
+            // Also scan 1 level deeper inside non-image/mixed folders so nested code/font assets appear
+            for (const sub of nestedDirs) {
+                try {
+                    const subRes = await fetch(`${API_BASE}/${encodeRepoPath(sub.path)}`);
+                    if (!subRes.ok) continue;
+                    const subContents = await subRes.json();
+                    subContents.forEach(subItem => {
+                        if (subItem.type === 'file' && !subItem.name.startsWith('.')) {
+                            if (imageRegex.test(subItem.name)) {
+                                imgs.push({ name: `${sub.name}/${subItem.name}`, path: subItem.path });
+                            } else {
+                                miscFiles.push({ name: `${sub.name}/${subItem.name}`, path: subItem.path, size: subItem.size || 0 });
+                            }
+                        }
+                    });
+                } catch (_) {}
+            }
+
             if (imgs.length > 0) {
                 imageFolders.push({ folderName: dir.name, images: imgs });
+            }
+            if (miscFiles.length > 0) {
+                miscFiles.sort((a, b) => a.name.localeCompare(b.name));
+                otherFolders.push({ folderName: dir.name, folderPath: dir.path, files: miscFiles });
             }
         }
 
@@ -490,7 +532,7 @@ async function loadChapterContents(chapter, forceRefresh = false) {
             return aMaster - bMaster || a.name.localeCompare(b.name);
         });
 
-        state.currentAssets = { docs, imageFolders };
+        state.currentAssets = { docs, imageFolders, otherFolders };
         safeSetSession(cacheKey, JSON.stringify(state.currentAssets));
         renderChapterAssets();
     } catch (err) {
@@ -550,9 +592,12 @@ function createDocCardElement(doc) {
     } else if (/\.(ppt|pptx)$/.test(lower)) {
         iconClass = 'fa-solid fa-file-powerpoint icon-ppt';
         typeTag = 'প্রেজেন্টেশন';
-    } else if (/\.(html|css|js|py|c|cpp|java|sql|json|md)$/.test(lower)) {
+    } else if (/\.(ttf|otf|woff|woff2)$/.test(lower)) {
+        iconClass = 'fa-solid fa-font icon-font';
+        typeTag = 'ফন্ট ফাইল';
+    } else if (/\.(html|htm|css|js|ts|py|c|cpp|java|sql|json|xml|md|txt)$/.test(lower)) {
         iconClass = 'fa-solid fa-file-code icon-code';
-        typeTag = 'কোড ফাইল';
+        typeTag = 'কোড / টেক্সট ফাইল';
     }
 
     const a = document.createElement('a');
@@ -661,6 +706,54 @@ function renderChapterAssets() {
 
     if (renderedImgCount === 0) {
         els.imageGallery.innerHTML = '<div class="empty-state">এই অধ্যায়ে কোনো ছবি পাওয়া যায়নি।</div>';
+    }
+
+    // Render Other / Miscellaneous Subfolders at bottom
+    const otherFolders = state.currentAssets.otherFolders || [];
+    els.otherFoldersContainer.innerHTML = '';
+
+    if (otherFolders.length === 0) {
+        els.otherFoldersSection.hidden = true;
+    } else {
+        let visibleFolderCount = 0;
+        otherFolders.forEach(folder => {
+            const matchedFiles = folder.files.filter(f =>
+                !q || f.name.toLowerCase().includes(q) || folder.folderName.toLowerCase().includes(q)
+            );
+            if (matchedFiles.length === 0) return;
+
+            visibleFolderCount++;
+            const details = document.createElement('details');
+            details.className = 'other-folder-group';
+            details.open = true;
+
+            const summary = document.createElement('summary');
+            summary.className = 'other-folder-summary';
+            summary.innerHTML = `
+                <span class="other-folder-title">
+                    <span class="material-symbols-rounded" aria-hidden="true">folder</span>
+                    <span>${escapeHtml(folder.folderName)}</span>
+                </span>
+                <span class="other-folder-right">
+                    <span class="count-chip">${matchedFiles.length}টি ফাইল</span>
+                    <span class="material-symbols-rounded other-folder-chevron" aria-hidden="true">expand_more</span>
+                </span>
+            `;
+
+            const body = document.createElement('div');
+            body.className = 'other-folder-body';
+            const ul = document.createElement('ul');
+            ul.className = 'doc-list';
+            matchedFiles.forEach(file => ul.appendChild(createDocCardElement(file)));
+            body.appendChild(ul);
+
+            details.appendChild(summary);
+            details.appendChild(body);
+            els.otherFoldersContainer.appendChild(details);
+        });
+
+        els.otherFoldersSection.hidden = visibleFolderCount === 0;
+        els.otherFoldersCount.textContent = `${visibleFolderCount}টি ফোল্ডার`;
     }
 }
 

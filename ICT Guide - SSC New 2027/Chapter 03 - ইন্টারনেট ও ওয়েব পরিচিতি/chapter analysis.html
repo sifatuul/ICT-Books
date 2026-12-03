@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অধ্যায়-৩: Chapter Analysis - Topicwise Analysis &amp; Exam-Based Guideline (B&amp;W ShurjoWeb)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Regular'), local('ShurjoWeb-Regular'), local('ShurjoWeb'), local('Shurjo Regular'), local('Shurjo');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ShurjoWeb';
+  src: local('ShurjoWeb Bold'), local('ShurjoWeb-Bold'), local('Shurjo Bold'), local('Shurjo-Bold');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Kalpurush';
+  src: local('Kalpurush'), local('Kalpurush Regular'), local('Kalpurush-Regular');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* TRSP Book-Page B&W Layout · Chapter Analysis (Topicwise Analysis Pie Chart + Exam-Based Guideline Table) · ShurjoWeb Semi Bold & Bold, pure B&W print ready */
+:root {
+  --paper: #FFFFFF;
+  --ink: #000000;
+  --ink2: #1A1A1A;
+  --border: #111111;
+  --muted-border: #555555;
+  --head-gray: #E6E6E6;
+  --light-gray: #F5F5F5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'ShurjoWeb', 'Noto Serif Bengali', 'Kalpurush', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.38;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 18px 20px 22px;
+  background: var(--paper);
+}
+
+/* Running Book Header (Matches Demo p. 1-3) */
+.book-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.6px solid var(--border);
+  padding-bottom: 5px;
+  margin-bottom: 14px;
+}
+.book-chp {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.book-pub {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--muted-border);
+}
+
+/* Ribbon Title (Matches Demo p. 1) */
+.ribbon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ribbon-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+}
+.ribbon-title {
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 3px 26px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+/* Dear Student Box (Matches Demo p. 1) */
+.dear-box {
+  border: 1.6px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px 9px;
+  text-align: center;
+  margin-bottom: 16px;
+  position: relative;
+  background: #FFFFFF;
+}
+.dear-pill {
+  display: inline-block;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 1px 14px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+.dear-text {
+  font-size: 15.5px;
+  font-weight: 400;
+  color: var(--ink2);
+  line-height: 1.42;
+}
+
+/* Section Ribbon Pill (Matches Demo p. 2 & 3: Topicwise Analysis / Exam-Based Guideline) */
+.sec-bar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.sec-pill {
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 3px 15px;
+  border-radius: 5px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.sec-desc {
+  font-size: 15.5px;
+  font-weight: 400;
+  color: var(--ink2);
+  flex: 1;
+}
+
+/* Compact B&W Pie Chart Panel (Side-by-side Pie + Legend for Book Space Efficiency) */
+.pie-panel {
+  border: 1.6px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px 12px;
+  margin-bottom: 16px;
+  background: #FFFFFF;
+}
+.pie-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+@media (max-width: 720px) {
+  .pie-grid { grid-template-columns: 1fr; }
+}
+.pie-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pie-svg {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  display: block;
+}
+.pie-svg text {
+  font-family: 'ShurjoWeb', 'Noto Serif Bengali', 'Kalpurush', Georgia, serif;
+}
+
+.pie-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chart-title {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1.4px solid var(--muted-border);
+  padding-bottom: 4px;
+}
+.legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.legend-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatch-svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: block;
+}
+.legend-val {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chart-caption {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--light-gray);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  text-align: center;
+}
+.new-note {
+  border: 1.5px dashed var(--border);
+  background: #FAFAFA;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.38;
+}
+.new-note strong {
+  font-weight: 700;
+}
+
+/* Exam-Based Guideline Table (Exact Demo Styling) */
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.8px solid var(--border);
+  background: #FFFFFF;
+}
+.guide-table th {
+  background: var(--head-gray);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  padding: 7px 10px;
+  border: 1.4px solid var(--border);
+}
+.guide-table td {
+  border: 1.2px solid var(--border);
+  padding: 7px 10px;
+  vertical-align: top;
+  font-size: 15.5px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.col-topic {
+  width: 24%;
+  font-weight: 700;
+  background: #FAFAFA;
+  vertical-align: middle !important;
+}
+.col-guide {
+  width: 76%;
+  font-weight: 400;
+}
+.g-item {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+.g-item:last-child {
+  margin-bottom: 0;
+}
+.chk {
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.38;
+}
+.col-guide strong {
+  font-weight: 700;
+}
+
+/* Book Footer (Matches Demo) */
+.book-footer {
+  margin-top: 12px;
+  padding-top: 6px;
+  border-top: 1.2px solid var(--muted-border);
+  display: flex;
+  justify-content: flex-end;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  .page { max-width: none; padding: 0; }
+  .pie-panel { break-inside: avoid; }
+  .guide-table tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <!-- Running Header -->
+  <header class="book-header">
+    <span class="book-chp">অধ্যায়-৩: ইন্টারনেট ও ওয়েব পরিচিতি</span>
+    <span class="book-pub">editable file available at <b>bit.ly/ICT2027</b> (Pass: ICT2027)</span>
+  </header>
+
+  <!-- Chapter Analysis Ribbon + Dear Student Box -->
+  <div class="ribbon-wrap">
+    <span class="ribbon-line"></span>
+    <span class="ribbon-title">Chapter Analysis</span>
+    <span class="ribbon-line"></span>
+  </div>
+
+  <section class="dear-box">
+    <span class="dear-pill">প্রিয় শিক্ষার্থী</span>
+    <p class="dear-text"><strong>
+      এই অধ্যায়ের কোন topic থেকে পরীক্ষায় কোন ধরনের বহুনির্বাচনি প্রশ্ন আসে এবং কোন concept গুলো বেশি গুরুত্বপূর্ণ, তা Analysis করে এই অংশে দেওয়া হলো। যেন তোমরা শুরু থেকেই গুছিয়ে প্রস্তুতি নিতে পারো এবং পরীক্ষার জন্য গুরুত্বপূর্ণ topic গুলোতে বেশি focus করতে পারো।
+    </strong></p>
+  </section>
+
+  <!-- Section 1: Topicwise Analysis (Pure B&W Pie Chart + Note) -->
+  <div class="sec-bar">
+    <span class="sec-pill">Topicwise Analysis</span>
+    <p class="sec-desc">বিগত বোর্ড পরীক্ষাসমূহে এই অধ্যায়ের কোন পাঠ থেকে কতটি বহুনির্বাচনি প্রশ্ন এসেছে, তা পাই চার্টে তুলে ধরা হলো।</p>
+  </div>
+
+  <section class="pie-panel">
+    <div class="pie-grid">
+      <div class="pie-left">
+        <svg class="pie-svg" viewBox="0 0 450 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="পাঠভিত্তিক বোর্ড বহুনির্বাচনি পাই চার্ট">
+          <defs>
+            <pattern id="pat-diag" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#111111" stroke-width="1.5" stroke-opacity="0.55"/>
+            </pattern>
+            <pattern id="pat-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.45" fill="#111111" fill-opacity="0.65"/>
+            </pattern>
+            <pattern id="pat-horiz" width="8" height="7" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="3.5" x2="8" y2="3.5" stroke="#111111" stroke-width="1.5" stroke-opacity="0.55"/>
+            </pattern>
+          </defs>
+          <path d="M 225.00 128.00 L 225.00 36.00 A 92 92 0 1 1 212.25 219.11 Z" fill="#EFEFEF" stroke="#111111" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 225.00 128.00 L 225.00 36.00 A 92 92 0 1 1 212.25 219.11 Z" fill="url(#pat-diag)" stroke="#111111" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 225.00 128.00 L 212.25 219.11 A 92 92 0 0 1 140.37 91.91 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 225.00 128.00 L 212.25 219.11 A 92 92 0 0 1 140.37 91.91 Z" fill="url(#pat-dots)" stroke="#111111" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 225.00 128.00 L 140.37 91.91 A 92 92 0 0 1 225.00 36.00 Z" fill="#E2E2E2" stroke="#111111" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M 225.00 128.00 L 140.37 91.91 A 92 92 0 0 1 225.00 36.00 Z" fill="url(#pat-horiz)" stroke="#111111" stroke-width="2.1" stroke-linejoin="round"/>
+<g transform="translate(276.4,131.6)"><rect x="-30" y="-15" width="60" height="30" rx="7" fill="#FFFFFF" stroke="#111111" stroke-width="1.7"/><text x="0" y="5.5" text-anchor="middle" font-size="17.5" font-weight="700" fill="#000000">৩.৩</text></g>
+<line x1="325.8" y1="135.0" x2="340.7" y2="136.1" stroke="#111111" stroke-width="1.7"/><circle cx="325.8" cy="135.0" r="2.6" fill="#111111"/><text x="346.7" y="141.1" text-anchor="start" font-size="16" font-weight="700" fill="#000000">৫৯টি (৫২%)</text>
+<g transform="translate(180.1,153.3)"><rect x="-30" y="-15" width="60" height="30" rx="7" fill="#FFFFFF" stroke="#111111" stroke-width="1.7"/><text x="0" y="5.5" text-anchor="middle" font-size="17.5" font-weight="700" fill="#000000">৩.২</text></g>
+<line x1="137.1" y1="177.7" x2="124.0" y2="185.1" stroke="#111111" stroke-width="1.7"/><circle cx="137.1" cy="177.7" r="2.6" fill="#111111"/><text x="118.0" y="190.1" text-anchor="end" font-size="16" font-weight="700" fill="#000000">৩৩টি (২৯%)</text>
+<g transform="translate(196.6,85.0)"><rect x="-30" y="-15" width="60" height="30" rx="7" fill="#FFFFFF" stroke="#111111" stroke-width="1.7"/><text x="0" y="5.5" text-anchor="middle" font-size="17.5" font-weight="700" fill="#000000">৩.৪</text></g>
+<line x1="169.3" y1="43.7" x2="161.1" y2="31.2" stroke="#111111" stroke-width="1.7"/><circle cx="169.3" cy="43.7" r="2.6" fill="#111111"/><text x="155.1" y="36.2" text-anchor="end" font-size="16" font-weight="700" fill="#000000">২১টি (১৯%)</text>
+        </svg>
+      </div>
+
+      <div class="pie-right">
+        <h2 class="chart-title">পাঠভিত্তিক বোর্ড পরীক্ষায় আসা বহুনির্বাচনি</h2>
+        <div class="legend-list">
+          <div class="legend-item">
+            <span class="legend-left">
+              <svg class="swatch-svg" viewBox="0 0 20 20" aria-hidden="true">
+                <defs><pattern id="sw1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#111" stroke-width="1.4" stroke-opacity="0.6"/></pattern></defs>
+                <rect x="1" y="1" width="18" height="18" rx="4" fill="#EFEFEF" stroke="#111" stroke-width="1.6"/>
+                <rect x="1" y="1" width="18" height="18" rx="4" fill="url(#sw1)" stroke="#111" stroke-width="1.6"/>
+              </svg>
+              ৩.৩ : ই-বুক ও এর প্রকারভেদ
+            </span>
+            <span class="legend-val">৫৯টি (৫২%)</span>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-left">
+              <svg class="swatch-svg" viewBox="0 0 20 20" aria-hidden="true">
+                <defs><pattern id="sw2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.2" fill="#111" fill-opacity="0.68"/></pattern></defs>
+                <rect x="1" y="1" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#111" stroke-width="1.6"/>
+                <rect x="1" y="1" width="18" height="18" rx="4" fill="url(#sw2)" stroke="#111" stroke-width="1.6"/>
+              </svg>
+              ৩.২ : ডিজিটাল কনটেন্ট ও প্রকারভেদ
+            </span>
+            <span class="legend-val">৩৩টি (২৯%)</span>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-left">
+              <svg class="swatch-svg" viewBox="0 0 20 20" aria-hidden="true">
+                <defs><pattern id="sw3" width="6" height="5" patternUnits="userSpaceOnUse"><line x1="0" y1="2.5" x2="6" y2="2.5" stroke="#111" stroke-width="1.3" stroke-opacity="0.6"/></pattern></defs>
+                <rect x="1" y="1" width="18" height="18" rx="4" fill="#E2E2E2" stroke="#111" stroke-width="1.6"/>
+                <rect x="1" y="1" width="18" height="18" rx="4" fill="url(#sw3)" stroke="#111" stroke-width="1.6"/>
+              </svg>
+              ৩.৪ : শিক্ষায় ইন্টারনেট ও পাঠ্য বিষয়
+            </span>
+            <span class="legend-val">২১টি (১৯%)</span>
+          </div>
+        </div>
+
+        <div class="chart-caption">সবচেয়ে বেশি MCQ এসেছে ৩.৩ ও ৩.২ পাঠ থেকে।</div>
+      </div>
+    </div>
+
+    <div class="new-note">
+      <strong>বিশেষ দ্রষ্টব্য :</strong> পাঠ্যবইয়ে নতুন সংযুক্ত <strong>৩.৫ থেকে ৩.১০</strong> পাঠগুলো বিগত বোর্ড পরীক্ষার সিলেবাসের অন্তর্ভুক্ত ছিলোনা; তবে নতুন পাঠ্যবইয়ে যুক্ত হওয়ায় আসন্ন পরীক্ষায় এসব পাঠ থেকে প্রশ্ন আসার বেশ সম্ভাবনা রয়েছে।
+    </div>
+  </section>
+
+  <!-- Section 2: Exam-Based Guideline Table (Exact Demo Formatting) -->
+  <div class="sec-bar">
+    <span class="sec-pill">Exam-Based Guideline</span>
+  </div>
+
+  <table class="guide-table">
+    <thead>
+      <tr>
+        <th>পাঠ পরিচিতি</th>
+        <th>Royal Exclusive Guideline</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr>
+  <td class="col-topic">৩.১: ইন্টারনেট</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span>এই অংশ থেকে সরাসরি প্রশ্ন আশার সম্ভাবনা খুবই কম, কিন্তু পরবর্তী বিষয়গুলো বুঝতে এই মৌলিক ভিত্তিটি জরুরি। তাই অংশটি একবার ভালোভাবে পড়ে রাখো।</span></div></td>
+</tr>
+<tr>
+  <td class="col-topic">৩.২: ডিজিটাল কনটেন্ট ও এর প্রকারভেদ</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span><strong>ডিজিটাল কনটেন্টের প্রকারভেদ ও উদাহরণ</strong> থেকে প্রায় প্রতিবছরই সাধারণ ও বহুপদী প্রশ্ন আসে।</span></div>
+<div class="g-item"><span class="chk">✓</span><span><strong>সংরক্ষণ ও সম্প্রচারের পদ্ধতি, ভিডিও স্ট্রিমিং এবং কাছাকাছি ধারার সূক্ষ্ম পার্থক্য</strong> ভালোভাবে বুঝে প্রস্তুতি নাও।</span></div></td>
+</tr>
+<tr>
+  <td class="col-topic">৩.৩: ই-বুক ও এর প্রকারভেদ</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span>এই অধ্যায়ের সবচেয়ে বেশি প্রশ্ন আসে ই-বুক থেকে, বিশেষ করে <strong>বিভিন্ন ফরম্যাট ও এদের পার্থক্য</strong> কোনোভাবেই বাদ দিও না।</span></div>
+<div class="g-item"><span class="chk">✓</span><span><strong>ই-বুকের সুবিধা, প্রচলিত রিডার ও নির্দিষ্ট হার্ডওয়্যারসংক্রান্ত তথ্য</strong> থেকে নিয়মিত বহুপদী ও উদ্দীপকভিত্তিক প্রশ্ন আসে; তাই তুলনামূলকভাবে আয়ত্ত করো।</span></div></td>
+</tr>
+<tr>
+  <td class="col-topic">৩.৪: শিক্ষায় ইন্টারনেট ও আমার পাঠ্য বিষয়</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span><strong>উপযুক্ত ডিভাইস নির্বাচন, ব্যান্ডউইডথ ও ভাষার দক্ষতা</strong> থেকে নিয়মিত সাধারণ ও উদ্দীপকনির্ভর প্রশ্ন আসে।</span></div>
+<div class="g-item"><span class="chk">✓</span><span>পাশাপাশি <strong>দুর্যোগকালীন শিক্ষা, শিক্ষকের ভূমিকা, বিশেষ চাহিদাসম্পন্ন শিক্ষার্থীদের বই ও কপিরাইট নিয়ম</strong> মনোযোগ দিয়ে পড়ো।</span></div></td>
+</tr>
+<tr>
+  <td class="col-topic">৩.৫: ওয়েব পেজ, ওয়েবসাইট, পোর্টাল ও ক্লায়েন্ট-সার্ভার</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span>নতুন পাঠ্যবইয়ে যুক্ত এ অংশটি পরীক্ষার জন্য গুরুত্বপূর্ণ ।<strong> ওয়েব পেজ, ওয়েবসাইট ও পোর্টালের পার্থক্য, ক্লায়েন্ট-সার্ভার প্রক্রিয়া, ফাইল আদান-প্রদান ও প্রোটোকলের পূর্ণরূপ</strong> ভালোভাবে অনুশীলন করো।</span></div></td>
+</tr>
+<tr>
+  <td class="col-topic">৩.৬: ওয়েব ব্রাউজার ও URL</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span>পাঠ্যবইয়ের নমুনা প্রশ্নেই এ অংশকে গুরুত্ব দেওয়া হয়েছে; তাই পরীক্ষায় প্রশ্ন আসার সম্ভাবনা অনেক বেশি। <strong>প্রথম ব্রাউজারের ইতিহাস, প্রচলিত ব্রাউজার, হোম পেজ এবং URL-এর পূর্ণরূপ ও গঠন-অংশগুলো</strong> কোনোভাবেই এড়িয়ে যেও না।</span></div></td>
+</tr>
+<tr>
+  <td class="col-topic">৩.৭: সার্চ ইঞ্জিন ও কৃত্রিম বুদ্ধিমত্তাসম্পন্ন (AI) চ্যাটবট</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span>তথ্য অনুসন্ধানে সার্চ ইঞ্জিন থেকে আগেও প্রশ্ন এসেছে; নতুন পাঠ্যবইয়ে <strong>AI চ্যাটবট</strong> যুক্ত হওয়ায় এর গুরুত্ব আরও বেড়েছে। <strong>ব্রাউজার, সার্চ ইঞ্জিন ও AI চ্যাটবটের উদাহরণ এবং এদের কাজের মূল পার্থক্য</strong> পরিষ্কারভাবে বুঝে নাও।</span></div></td>
+</tr>
+<tr>
+  <td class="col-topic">৩.৮: ক্লাউড কম্পিউটিং</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span>নতুন পাঠ্যবইয়ের নমুনা প্রশ্নেও এখান থেকে উদ্দীপক রয়েছে; ফলে বোর্ড পরীক্ষায় প্রশ্ন আসার সম্ভাবনা অনেক বেশি। <strong>ক্লাউড কম্পিউটিংয়ের মূল ধারণা, সুবিধা ও দৈনন্দিন উদাহরণগুলো</strong> ভালোভাবে বুঝে রাখো।</span></div></td>
+</tr>
+<tr>
+  <td class="col-topic">৩.৯: ডিজিটাল ফুটপ্রিন্ট</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span>নতুন এই অংশটি থেকে দৈনন্দিন ইন্টারনেট ব্যবহারের ঘটনা দিয়ে উদ্দীপক ও বহুপদী প্রশ্ন আসার প্রবল সম্ভাবনা রয়েছে। কীভাবে ডিজিটাল ফুটপ্রিন্ট তৈরি হয় এবং <strong>নিরাপদ থাকার মূল নিয়মগুলো</strong> মনোযোগ দিয়ে শিখে নাও।</span></div></td>
+</tr>
+<tr>
+  <td class="col-topic">৩.১০: ডিজিটাল টুইন</td>
+  <td class="col-guide"><div class="g-item"><span class="chk">✓</span><span>নতুন পাঠ্যবইয়ের সবচেয়ে আধুনিক এই ধারণাটি থেকে সাধারণ ও উদ্দীপকভিত্তিক প্রশ্ন আসার সম্ভাবনা অত্যন্ত বেশি। <strong>ডিজিটাল টুইনের মূল ধারণা, রিয়েল-টাইম ডেটার ব্যবহার এবং স্মার্ট সিটি, মহাকাশ ও শিল্পখাতের প্রয়োগ</strong> গুরুত্ব দিয়ে পড়ো।</span></div></td>
+</tr>
+    </tbody>
+  </table>
+
+  <footer class="book-footer">The Royal Scientific Publications Ltd.</footer>
+</main>
+</body>
+</html>

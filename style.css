@@ -2,11 +2,14 @@
    ICT Books Work Management Database — Advanced UI Styles
    ========================================================= */
 
+/* Restrict CustomBanglaFont to Bengali Unicode block so English uses Google Sans.
+   font-weight: 100 900 prevents faux-bold stretching on Bangla while letting Google Sans use 500/600/700 to match stroke width. */
 @font-face {
     font-family: 'CustomBanglaFont';
     src: url('font.ttf') format('truetype');
-    font-weight: normal;
+    font-weight: 100 900;
     font-style: normal;
+    unicode-range: U+0980-09FF, U+200C-200D, U+25CC;
 }
 
 :root {
@@ -54,12 +57,19 @@
 }
 
 body, input, button, select, textarea {
-    font-family: 'CustomBanglaFont', 'Segoe UI', Tahoma, sans-serif;
+    font-family: 'CustomBanglaFont', 'Google Sans', 'Segoe UI', Tahoma, sans-serif;
+    font-synthesis: none;
+    font-weight: 500;
 }
 
-/* Preserve normal weight for Bangla custom font without breaking FontAwesome icons */
-body, h1, h2, h3, h4, h5, h6, strong, b, button, a, span, p, li, label, input {
-    font-weight: normal !important;
+/* Match Google Sans stroke weight to CustomBanglaFont without faux-bolding Bangla */
+h1, h2, h3, h4, strong, b,
+.brand-title, .book-card-title, .stat-value, .chapter-header-card h1, .doc-name {
+    font-weight: 600;
+}
+
+h1, .hero-main h1, #chapter-title {
+    font-weight: 700;
 }
 
 .fa-solid, .fas {
@@ -67,6 +77,26 @@ body, h1, h2, h3, h4, h5, h6, strong, b, button, a, span, p, li, label, input {
 }
 .fa-regular, .far, .fa-brands, .fab {
     font-weight: 400 !important;
+}
+
+/* Google Material Symbols Rounded */
+.material-symbols-rounded {
+    font-family: 'Material Symbols Rounded' !important;
+    font-weight: normal !important;
+    font-style: normal;
+    font-size: 1.15em;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
 body {
@@ -460,6 +490,19 @@ body {
     padding: 12px 14px;
     display: flex;
     flex-direction: column;
+    gap: 2px;
+}
+
+.stat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.stat-icon {
+    font-size: 1.25rem;
+    color: rgba(186, 230, 253, 0.9);
 }
 
 .stat-value {
@@ -492,13 +535,19 @@ body {
 }
 
 .profile-role-badge {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-size: 0.76rem;
     color: var(--primary);
     background: rgba(79, 70, 229, 0.12);
     padding: 2px 10px;
     border-radius: 999px;
     margin-bottom: 4px;
+}
+
+.badge-ms-icon {
+    font-size: 0.95rem;
 }
 
 .profile-identity h2 {
@@ -618,6 +667,17 @@ body {
 .section-header h2 {
     font-size: 1.5rem;
     color: var(--text-main);
+}
+
+.section-title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.heading-ms-icon {
+    color: var(--primary);
+    font-size: 1.45rem;
 }
 
 .section-sub {
@@ -793,11 +853,19 @@ body {
 }
 
 .sidebar-section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.8rem;
     color: #94a3b8;
     padding: 0 6px 10px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+}
+
+.sidebar-ms-icon {
+    font-size: 1rem;
+    color: #38bdf8;
 }
 
 .chapter-list {
@@ -957,6 +1025,9 @@ body {
 }
 
 .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 7px 14px;
     border-radius: 999px;
     border: 1px solid var(--border-color);
@@ -965,6 +1036,10 @@ body {
     cursor: pointer;
     font-size: 0.88rem;
     transition: all 0.2s;
+}
+
+.pill-ms-icon {
+    font-size: 1rem;
 }
 
 .filter-pill:hover {
@@ -1071,6 +1146,7 @@ body {
 .icon-excel { color: #16a34a; }
 .icon-ppt { color: #d97706; }
 .icon-code { color: #7c3aed; }
+.icon-font { color: #db2777; }
 .icon-default { color: #64748b; }
 
 /* Exclusive Master File (ZIP/RAR) */
@@ -1596,4 +1672,83 @@ body {
     .content {
         padding: 18px 14px 48px;
     }
+}
+
+/* --- OTHER / MISCELLANEOUS SUBFOLDERS --- */
+.other-folders-section {
+    margin-top: 32px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.other-folders-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.other-folder-group {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.other-folder-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--bg-subtle);
+    transition: background 0.2s ease;
+}
+
+.other-folder-summary::-webkit-details-marker {
+    display: none;
+}
+
+.other-folder-summary:hover {
+    background: rgba(79, 70, 229, 0.08);
+}
+
+.other-folder-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-main);
+    font-size: 1.02rem;
+    font-weight: 600;
+}
+
+.other-folder-title .material-symbols-rounded {
+    color: var(--primary);
+    font-size: 1.3rem;
+}
+
+.other-folder-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.other-folder-chevron {
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+}
+
+.other-folder-group[open] .other-folder-chevron {
+    transform: rotate(180deg);
+}
+
+.other-folder-body {
+    padding: 16px 18px;
+}
+
+.other-folder-body .doc-list {
+    margin-bottom: 0;
 }
