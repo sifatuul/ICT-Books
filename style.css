@@ -1146,6 +1146,7 @@ body {
 .icon-excel { color: #16a34a; }
 .icon-ppt { color: #d97706; }
 .icon-code { color: #7c3aed; }
+.icon-html { color: #e34f26; }
 .icon-font { color: #db2777; }
 .icon-default { color: #64748b; }
 
@@ -1751,4 +1752,66 @@ body {
 
 .other-folder-body .doc-list {
     margin-bottom: 0;
+}
+
+/* --- HTML FILE CARD WITH VIEW & DOWNLOAD ACTIONS --- */
+.doc-card.html-doc-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    cursor: default;
+}
+
+.doc-card-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.doc-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+}
+
+.doc-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    transition: all 0.18s ease;
+}
+
+.doc-action-btn .material-symbols-rounded {
+    font-size: 1.05rem;
+}
+
+.doc-action-btn.view-btn {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.doc-action-btn.view-btn:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.doc-action-btn.dl-btn {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+}
+
+.doc-action-btn.dl-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
 }

@@ -35,6 +35,34 @@ function getRawUrl(repoPath) {
     return `https://raw.githubusercontent.com/${CONFIG.USERNAME}/${CONFIG.REPO}/${CONFIG.BRANCH}/${encodeRepoPath(repoPath)}`;
 }
 
+// Relative path renders HTML directly as a real webpage on both GitHub Pages and local file://
+function getPageViewUrl(repoPath) {
+    return encodeRepoPath(repoPath);
+}
+
+// Force true file download (bypasses cross-origin text/plain display on raw.githubusercontent.com)
+async function downloadFile(url, filename) {
+    const cleanName = filename.split('/').pop() || 'download.html';
+    try {
+        showToast(`ডাউনলোড হচ্ছে: ${cleanName}`, 'info');
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = cleanName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+    } catch (err) {
+        console.error('File download failed:', err);
+        showToast('সরাসরি ডাউনলোড করা যায়নি, নতুন ট্যাবে খোলা হচ্ছে।', 'error');
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+}
+
 // =========================================================================
 // APPLICATION STATE
 // =========================================================================
@@ -595,9 +623,45 @@ function createDocCardElement(doc) {
     } else if (/\.(ttf|otf|woff|woff2)$/.test(lower)) {
         iconClass = 'fa-solid fa-font icon-font';
         typeTag = 'ফন্ট ফাইল';
-    } else if (/\.(html|htm|css|js|ts|py|c|cpp|java|sql|json|xml|md|txt)$/.test(lower)) {
+    } else if (/\.(html|htm)$/.test(lower)) {
+        iconClass = 'fa-brands fa-html5 icon-html';
+        typeTag = 'HTML ওয়েবপেজ';
+    } else if (/\.(css|js|ts|py|c|cpp|java|sql|json|xml|md|txt)$/.test(lower)) {
         iconClass = 'fa-solid fa-file-code icon-code';
         typeTag = 'কোড / টেক্সট ফাইল';
+    }
+
+    // HTML files get 2 explicit options: View (rendered webpage) & Download (actual .html file)
+    if (/\.(html|htm)$/.test(lower)) {
+        const viewUrl = getPageViewUrl(doc.path);
+        const card = document.createElement('div');
+        card.className = 'doc-card html-doc-card';
+
+        card.innerHTML = `
+            <div class="doc-card-main">
+                <span class="doc-icon-wrap"><i class="${iconClass}"></i></span>
+                <span class="doc-info">
+                    <span class="doc-name">${escapeHtml(doc.name)}</span>
+                    <span class="doc-meta">${typeTag} • ${formatBytes(doc.size)}</span>
+                </span>
+            </div>
+            <div class="doc-card-actions">
+                <a class="doc-action-btn view-btn" href="${viewUrl}" target="_blank" rel="noopener noreferrer">
+                    <span class="material-symbols-rounded" aria-hidden="true">visibility</span>
+                    <span>View</span>
+                </a>
+                <button type="button" class="doc-action-btn dl-btn">
+                    <span class="material-symbols-rounded" aria-hidden="true">download</span>
+                    <span>Download</span>
+                </button>
+            </div>
+        `;
+
+        const dlBtn = card.querySelector('.dl-btn');
+        dlBtn.addEventListener('click', () => downloadFile(downloadUrl, doc.name));
+
+        li.appendChild(card);
+        return li;
     }
 
     const a = document.createElement('a');
@@ -605,7 +669,7 @@ function createDocCardElement(doc) {
     a.href = downloadUrl;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.setAttribute('download', doc.name);
+    a.setAttribute('download', doc.name.split('/').pop() || doc.name);
 
     a.innerHTML = `
         <span class="doc-icon-wrap"><i class="${iconClass}"></i></span>
