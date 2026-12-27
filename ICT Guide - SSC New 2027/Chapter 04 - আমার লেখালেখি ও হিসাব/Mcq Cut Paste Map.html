@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অধ্যায়-৪: এমসিকিউ কাট-এন্ড-পেস্ট ইনফোগ্রাফিক (গাইড প্রিন্ট সংস্করণ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Utilitarian · formal B&W Bangladeshi guidebook infographic · rounded ornamental double-rule masthead + formal monochrome table-grid with SVG merge connectors · section order: ornamental header + B&W legend → 12-row formal rounded infographic table → ornamental 3-column closing footer · fonts: Noto Serif Bengali + IBM Plex Mono · palette: pure black #111111, charcoal #262626, neutral gray #525252, light gray #F4F4F5, white #FFFFFF · image radius: 0 · emphasis moment: 12-row B&W graphic table · signature element: solid vs outlined rounded pills + solid/dashed monochrome SVG merge arrows · chart types: custom B&W SVG merge diagrams */
+
+    :root {
+      --paper: #FFFFFF;
+      --ink: #111111;
+      --ink2: #262626;
+      --mute: #4B5563;
+      --hair: #CBD5E1;
+      --line: #9CA3AF;
+      --tint: #F5F6F8;
+      --tint-dark: #E8EAEE;
+      --pad-x: clamp(20px, 5.5vw, 72px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      padding: 40px var(--pad-x) 72px;
+      font-family: 'Noto Serif Bengali', Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Formal Guidebook Ornamental Header */
+    .guide-header {
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 22px 28px 18px;
+      position: relative;
+      background: var(--paper);
+      margin-bottom: 22px;
+    }
+
+    .guide-header::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chapter-pill {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .edition-pill {
+      display: inline-block;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 14px;
+      border-radius: 999px;
+      background: var(--tint);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .deck {
+      margin: 0 0 16px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink2);
+    }
+
+    /* Ornamental Divider + Legend */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 22px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--line);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Monochrome Pill Badges */
+    .pill-a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .pill-b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 1px 9px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .pill-skip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 10px;
+      border-radius: 999px;
+      border: 1.5px dashed var(--ink);
+      background: var(--tint-dark);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-swap {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-box {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--ink2);
+      background: var(--paper);
+      color: var(--ink2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Formal Rounded Guidebook Table */
+    .table-frame {
+      background: var(--paper);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.infographic-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+    }
+
+    table.infographic-table thead th:first-child {
+      border-top-left-radius: 10px;
+    }
+
+    table.infographic-table thead th:last-child {
+      border-top-right-radius: 10px;
+    }
+
+    table.infographic-table tbody tr:last-child td:first-child {
+      border-bottom-left-radius: 10px;
+    }
+
+    table.infographic-table tbody tr:last-child td:last-child {
+      border-bottom-right-radius: 10px;
+    }
+
+    table.infographic-table thead th {
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 12px;
+      text-align: left;
+      border-right: 1px solid #3F3F46;
+      vertical-align: middle;
+    }
+
+    table.infographic-table thead th:last-child {
+      border-right: none;
+    }
+
+    table.infographic-table thead th.col-step {
+      width: 64px;
+      text-align: center;
+    }
+
+    table.infographic-table thead th.col-cut {
+      width: 44%;
+    }
+
+    table.infographic-table thead th.col-flow {
+      width: 78px;
+      text-align: center;
+    }
+
+    table.infographic-table thead th.col-paste {
+      width: 42%;
+    }
+
+    table.infographic-table tbody tr:nth-child(even) td {
+      background: var(--tint);
+    }
+
+    table.infographic-table tbody td {
+      padding: 12px 11px;
+      vertical-align: middle;
+      border-right: 1px solid var(--hair);
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    table.infographic-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.infographic-table tbody td:last-child {
+      border-right: none;
+    }
+
+    /* Step Medallion */
+    .td-step {
+      text-align: center;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--line);
+    }
+
+    /* Source Cut Cell */
+    .cut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cut-item {
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 7px 11px;
+      background: var(--paper);
+    }
+
+    .cut-item.cut-b {
+      border-style: dashed;
+      border-color: var(--ink2);
+    }
+
+    .cut-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+    }
+
+    .cut-q {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cut-page {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--mute);
+      white-space: nowrap;
+    }
+
+    .cut-sub {
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+      align-items: center;
+    }
+
+    .no-b-note {
+      border: 1px dotted var(--line);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 13px;
+      color: var(--mute);
+      font-style: italic;
+      background: transparent;
+    }
+
+    /* Center SVG Connector Cell */
+    .td-flow {
+      width: 78px;
+      min-width: 78px;
+      text-align: center;
+      padding: 6px 4px !important;
+      vertical-align: middle;
+    }
+
+    .td-flow svg {
+      width: 68px;
+      height: 76px;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
+    }
+
+    .td-flow svg.flow-1 {
+      height: 32px;
+    }
+
+    .td-flow svg.flow-2-tall {
+      height: 92px;
+    }
+
+    .td-flow svg.flow-3 {
+      height: 132px;
+    }
+
+    /* Destination Paste Cell */
+    .paste-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 13px;
+      background: var(--paper);
+      position: relative;
+    }
+
+    .paste-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin-bottom: 5px;
+    }
+
+    .page-tag {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 1px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .anchor-main {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .anchor-heading {
+      margin: 0 0 7px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink2);
+    }
+
+    .order-line {
+      margin: 0;
+      padding-top: 6px;
+      border-top: 1px dotted var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 6px;
+    }
+
+    .ord-mini-a {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 7px;
+      border-radius: 999px;
+    }
+
+    .ord-mini-b {
+      display: inline-block;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      background: var(--paper);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 6px;
+      border-radius: 999px;
+    }
+
+    /* Closing Ornamental Box */
+    .closing-box {
+      margin-top: 26px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 18px 22px;
+      background: var(--tint);
+    }
+
+    .closing-title {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 999px;
+      margin: 0 0 14px;
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 20px;
+    }
+
+    .closing-card {
+      border: 1.5px solid var(--ink2);
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: var(--paper);
+    }
+
+    .closing-card h3 {
+      margin: 0 0 5px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .closing-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink2);
+    }
+
+    @media screen and (max-width: 820px) {
+      table.infographic-table {
+        table-layout: auto;
+      }
+      .closing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+      .guide-header { break-inside: avoid; border-radius: 12px; padding: 14px 18px 12px; margin-bottom: 14px; }
+      .guide-header::before { border-radius: 8px; }
+      h1 { font-size: 22px; margin-bottom: 10px; }
+      .legend-strip { padding-top: 10px; font-size: 12px; gap: 8px 16px; }
+      table.infographic-table { table-layout: fixed !important; border-collapse: separate !important; border-spacing: 0 !important; border: 1.5px solid #111111 !important; border-radius: 10px !important; }
+      table.infographic-table thead th.col-step { width: 46px !important; }
+      table.infographic-table thead th.col-flow { width: 66px !important; }
+      table.infographic-table thead th.col-cut { width: 45% !important; }
+      table.infographic-table thead th.col-paste { width: 40% !important; }
+      table.infographic-table tbody tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+      table.infographic-table tbody td { padding: 7px 8px !important; }
+      .td-flow { width: 66px !important; min-width: 66px !important; padding: 4px 2px !important; }
+      .td-flow svg { width: 58px !important; height: 64px !important; max-width: none !important; }
+      .td-flow svg.flow-1 { height: 26px !important; }
+      .td-flow svg.flow-3 { height: 112px !important; }
+      .step-badge { width: 30px; height: 30px; font-size: 13px; }
+      .cut-list { gap: 5px; }
+      .cut-item { padding: 5px 8px; border-radius: 8px; }
+      .cut-q { font-size: 13px; }
+      .cut-page { font-size: 11.5px; }
+      .paste-box { padding: 7px 9px; border-radius: 9px; }
+      .anchor-main { font-size: 13.5px; }
+      .anchor-heading { font-size: 12px; margin-bottom: 4px; }
+      .order-line { font-size: 11.5px; padding-top: 4px; }
+      .pill-a, .pill-b { font-size: 11.5px; min-width: 34px; padding: 1px 7px; }
+      .pill-skip, .pill-swap, .pill-box { font-size: 10.5px; padding: 1px 7px; }
+      .page-tag { font-size: 11.5px; padding: 1px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="guide-header">
+      <div class="header-top">
+        <span class="chapter-pill">এসএসসি আইসিটি · অধ্যায়-৪ (আমার লেখালেখি ও হিসাব)</span>
+      </div>
+      <h1>এমসিকিউ কাট-এন্ড-পেস্ট ভিজ্যুয়াল ইনফোগ্রাফিক টেবিল</h1>
+      <div class="legend-strip" aria-label="প্রতীক নির্দেশিকা">
+        <span class="legend-item"><span class="pill-a">A1</span> বহুপদী সমাপ্তিসূচক (পৃ. ২২–২৭)</span>
+        <span class="legend-item"><span class="pill-b">B1</span> অভিন্ন তথ্যভিত্তিক (পৃ. ২৮–৪০)</span>
+        <span class="legend-item"><span class="pill-skip">আগে বাদ দিন</span> কাট করার আগে মুছবেন</span>
+      </div>
+    </header>
+
+    <section class="table-frame" aria-label="১২ ধাপের কাট-এন্ড-পেস্ট ইনফোগ্রাফিক টেবিল">
+      <div class="table-wrap">
+        <table class="infographic-table">
+          <thead>
+            <tr>
+              <th class="col-step">ধাপ</th>
+              <th class="col-cut">১. এখান থেকে কাট করুন (বহুপদী + অভিন্ন তথ্যভিত্তিক)</th>
+              <th class="col-flow">মার্জ ফ্লো</th>
+              <th class="col-paste">২. এখানে এনে পেস্ট করুন (সাধারণ বহুনির্বাচনি)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- ROW 01 -->
+            <tr>
+              <td class="td-step"><span class="step-badge">০১</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A1</span>
+                      <span class="cut-q">১৭০ (১ম ১৭১) – ১৭৮ নং</span>
+                      <span class="cut-page">(পৃ. ২২)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-skip">আগে বাদ দিন: ১৭৯ নং</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B1</span>
+                      <span class="cut-q">২১৭ – ২২৮ নং</span>
+                      <span class="cut-page">(পৃ. ২৮–২৯)</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg viewBox="0 0 84 84">
+                  <path d="M 2 18 H 32 C 44 18 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <path d="M 2 66 H 32 C 44 66 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+                  <circle cx="54" cy="42" r="3.5" fill="#111111"/>
+                  <polygon points="71,36 83,42 71,48" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১০</span>
+                    <span class="anchor-main">৩৭নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘অফিস বাটন এবং এর অপশনসমূহ’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: <span class="ord-mini-a">A1</span> → <span class="ord-mini-b">B1</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 02 -->
+            <tr>
+              <td class="td-step"><span class="step-badge">০২</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A2</span>
+                      <span class="cut-q">১৮০ – ১৮১ নং</span>
+                      <span class="cut-page">(পৃ. ২৩)</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B2</span>
+                      <span class="cut-q">২২৯ নং</span>
+                      <span class="cut-page">(পৃ. ২৯)</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg viewBox="0 0 84 84">
+                  <path d="M 2 18 H 32 C 44 18 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <path d="M 2 66 H 32 C 44 66 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+                  <circle cx="54" cy="42" r="3.5" fill="#111111"/>
+                  <polygon points="71,36 83,42 71,48" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১১</span>
+                    <span class="anchor-main">৫২নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘লেখালেখির সাজসজ্জা: ফন্ট স্টাইল...’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: <span class="ord-mini-a">A2</span> → <span class="ord-mini-b">B2</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 03 -->
+            <tr>
+              <td class="td-step"><span class="step-badge">০৩</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A3</span>
+                      <span class="cut-q">১৮২ নং</span>
+                      <span class="cut-page">(পৃ. ২৩)</span>
+                    </div>
+                  </div>
+                  <div class="no-b-note">এই টপিকে কোনো অভিন্ন তথ্যভিত্তিক প্রশ্ন নেই</div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg class="flow-1" viewBox="0 0 84 40">
+                  <line x1="2" y1="20" x2="74" y2="20" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <polygon points="71,14 83,20 71,26" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১২</span>
+                    <span class="anchor-main">৬৬নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘বুলেট, নম্বর এবং লাইনের ব্যবধান’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: শুধু <span class="ord-mini-a">A3</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 04 -->
+            <tr>
+              <td class="td-step"><span class="step-badge">০৪</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A4</span>
+                      <span class="cut-q">১৮৩ ও ১৮৫ নং</span>
+                      <span class="cut-page">(পৃ. ২৩)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-skip">আগে বাদ দিন: ১৮৪ নং</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B3</span>
+                      <span class="cut-q">২৩০ – ২৩১ নং</span>
+                      <span class="cut-page">(পৃ. ২৯)</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg viewBox="0 0 84 84">
+                  <path d="M 2 18 H 32 C 44 18 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <path d="M 2 66 H 32 C 44 66 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+                  <circle cx="54" cy="42" r="3.5" fill="#111111"/>
+                  <polygon points="71,36 83,42 71,48" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১৩</span>
+                    <span class="anchor-main">৭৯নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘টেবিল ও বিভিন্ন ইলাস্ট্রেশন’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: <span class="ord-mini-a">A4</span> → <span class="ord-mini-b">B3</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 05 -->
+            <tr>
+              <td class="td-step"><span class="step-badge">০৫</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A5</span>
+                      <span class="cut-q">১৮৬ – ১৮৯ নং</span>
+                      <span class="cut-page">(পৃ. ২৩)</span>
+                    </div>
+                  </div>
+                  <div class="no-b-note">এই টপিকে কোনো অভিন্ন তথ্যভিত্তিক প্রশ্ন নেই</div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg class="flow-1" viewBox="0 0 84 40">
+                  <line x1="2" y1="20" x2="74" y2="20" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <polygon points="71,14 83,20 71,26" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১৪</span>
+                    <span class="anchor-main">৮৬নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘টেবিল, ছবি ও ওয়ার্ড আর্ট যোগ করা’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: শুধু <span class="ord-mini-a">A5</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 06 -->
+            <tr>
+              <td class="td-step"><span class="step-badge">০৬</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A6</span>
+                      <span class="cut-q">১৯০ – ১৯৩ নং</span>
+                      <span class="cut-page">(পৃ. ২৪)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-box">বক্সসহ: Important Info ও Nice to Know</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B4</span>
+                      <span class="cut-q">২৩২ – ২৩৩ নং</span>
+                      <span class="cut-page">(পৃ. ২৯–৩০)</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg viewBox="0 0 84 84">
+                  <path d="M 2 18 H 32 C 44 18 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <path d="M 2 66 H 32 C 44 66 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+                  <circle cx="54" cy="42" r="3.5" fill="#111111"/>
+                  <polygon points="71,36 83,42 71,48" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১৫</span>
+                    <span class="anchor-main">৯৯নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘প্যারাগ্রাফের মার্জিন ও লাইন ব্যবধান...’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: <span class="ord-mini-a">A6</span> → <span class="ord-mini-b">B4</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 07 (SWAP: B6) -->
+            <tr>
+              <td class="td-step"><span class="step-badge">০৭</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A7</span>
+                      <span class="cut-q">১৯৪ – ১৯৫ নং</span>
+                      <span class="cut-page">(পৃ. ২৪)</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B6</span>
+                      <span class="cut-q">২৩৬ – ২৩৯ নং</span>
+                      <span class="cut-page">(পৃ. ৩০)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-swap">ক্রম উল্টো: B5 নয়, B6 বসবে</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg viewBox="0 0 84 84">
+                  <path d="M 2 18 H 32 C 44 18 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <path d="M 2 66 H 32 C 44 66 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>
+                  <rect x="49" y="37" width="10" height="10" rx="2" fill="#111111"/>
+                  <polygon points="71,36 83,42 71,48" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১৫</span>
+                    <span class="anchor-main">১০৫নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘পৃষ্ঠার নম্বর দেওয়া’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: <span class="ord-mini-a">A7</span> → <span class="ord-mini-b">B6</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 08 (SWAP: B5) -->
+            <tr>
+              <td class="td-step"><span class="step-badge">০৮</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A8</span>
+                      <span class="cut-q">১৯৬ – ১৯৭ নং</span>
+                      <span class="cut-page">(পৃ. ২৪–২৫)</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B5</span>
+                      <span class="cut-q">২৩৪ – ২৩৫ নং</span>
+                      <span class="cut-page">(পৃ. ৩০)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-swap">ক্রম উল্টো: পৃ. ৩০-এর B5 এখানে</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg viewBox="0 0 84 84">
+                  <path d="M 2 18 H 32 C 44 18 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <path d="M 2 66 H 32 C 44 66 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>
+                  <rect x="49" y="37" width="10" height="10" rx="2" fill="#111111"/>
+                  <polygon points="71,36 83,42 71,48" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১৬</span>
+                    <span class="anchor-main">১১৩নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘বানান পরীক্ষণ ও সংশোধন’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: <span class="ord-mini-a">A8</span> → <span class="ord-mini-b">B5</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 09 -->
+            <tr>
+              <td class="td-step"><span class="step-badge">০৯</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A9</span>
+                      <span class="cut-q">১৯৮ নং</span>
+                      <span class="cut-page">(পৃ. ২৫)</span>
+                    </div>
+                  </div>
+                  <div class="no-b-note">এই টপিকে কোনো অভিন্ন তথ্যভিত্তিক প্রশ্ন নেই</div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg class="flow-1" viewBox="0 0 84 40">
+                  <line x1="2" y1="20" x2="74" y2="20" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <polygon points="71,14 83,20 71,26" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১৬</span>
+                    <span class="anchor-main">১১৪নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘স্প্রেডশিট বিশ্লেষণ’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: শুধু <span class="ord-mini-a">A9</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 10 -->
+            <tr>
+              <td class="td-step"><span class="step-badge">১০</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A10</span>
+                      <span class="cut-q">১৯৯ – ২০৯ নং</span>
+                      <span class="cut-page">(পৃ. ২৫–২৬)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-skip">আগে বাদ দিন: ২০৫, ২০৭ নং</span>
+                      <span class="pill-box">বক্সসহ: Tutor Talk</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B7</span>
+                      <span class="cut-q">২৪০ – ২৪৭ নং</span>
+                      <span class="cut-page">(পৃ. ৩০–৩২)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-skip">আগে বাদ দিন: ২৪২, ২৪৩ নং</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg viewBox="0 0 84 84">
+                  <path d="M 2 18 H 32 C 44 18 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <path d="M 2 66 H 32 C 44 66 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+                  <circle cx="54" cy="42" r="3.5" fill="#111111"/>
+                  <polygon points="71,36 83,42 71,48" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১৭</span>
+                    <span class="anchor-main">১২২নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘স্প্রেডশিট ব্যবহারের ক্ষেত্র’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: <span class="ord-mini-a">A10</span> → <span class="ord-mini-b">B7</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 11 (SWAP: B9) -->
+            <tr>
+              <td class="td-step"><span class="step-badge">১১</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A11</span>
+                      <span class="cut-q">২১০ – ২১২ নং</span>
+                      <span class="cut-page">(পৃ. ২৬)</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B9</span>
+                      <span class="cut-q">২৫০ – ২৫১ নং</span>
+                      <span class="cut-page">(পৃ. ৩২)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-swap">ক্রম উল্টো: B8 নয়, B9 বসবে</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg viewBox="0 0 84 84">
+                  <path d="M 2 18 H 32 C 44 18 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <path d="M 2 66 H 32 C 44 66 44 42 56 42 H 74" fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>
+                  <rect x="49" y="37" width="10" height="10" rx="2" fill="#111111"/>
+                  <polygon points="71,36 83,42 71,48" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ১৭</span>
+                    <span class="anchor-main">১২৮নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">‘স্প্রেডশিট ব্যবহারের কৌশল’ হেডিংয়ের আগে</p>
+                  <p class="order-line">বসানোর ক্রম: <span class="ord-mini-a">A11</span> → <span class="ord-mini-b">B9</span></p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- ROW 12 (3-TO-1: A12 + B8 + B10) -->
+            <tr>
+              <td class="td-step"><span class="step-badge">১২</span></td>
+              <td>
+                <div class="cut-list">
+                  <div class="cut-item">
+                    <div class="cut-main">
+                      <span class="pill-a">A12</span>
+                      <span class="cut-q">২১৩ – ২১৬ নং</span>
+                      <span class="cut-page">(পৃ. ২৬–২৭)</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B8</span>
+                      <span class="cut-q">২৪৮ – ২৪৯ নং</span>
+                      <span class="cut-page">(পৃ. ৩২)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-swap">ক্রম উল্টো: পৃ. ৩২-এর B8 এখানে</span>
+                    </div>
+                  </div>
+                  <div class="cut-item cut-b">
+                    <div class="cut-main">
+                      <span class="pill-b">B10</span>
+                      <span class="cut-q">২৫২ – ২৯৯ নং</span>
+                      <span class="cut-page">(পৃ. ৩২–৪০)</span>
+                    </div>
+                    <div class="cut-sub">
+                      <span class="pill-box">বক্সসহ: Royal Exclusive, Spark Note ও দৃষ্টি আকর্ষণ</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="td-flow" aria-hidden="true">
+                <svg class="flow-3" viewBox="0 0 84 132">
+                  <path d="M 2 20 H 32 C 44 20 44 66 56 66 H 74" fill="none" stroke="#111111" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+                  <line x1="2" y1="66" x2="74" y2="66" stroke="#111111" stroke-width="2.4" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>
+                  <path d="M 2 112 H 32 C 44 112 44 66 56 66 H 74" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+                  <rect x="49" y="61" width="10" height="10" rx="2" fill="#111111"/>
+                  <polygon points="71,60 83,66 71,72" fill="#111111"/>
+                </svg>
+              </td>
+              <td>
+                <div class="paste-box">
+                  <div class="paste-top">
+                    <span class="page-tag">পৃ. ২১</span>
+                    <span class="anchor-main">১৬৯নং প্রশ্নের পরে</span>
+                  </div>
+                  <p class="anchor-heading">সাধারণ বহুনির্বাচনির একদম শেষে (অধ্যায়ের শেষ অংশ)</p>
+                  <p class="order-line">বসানোর ক্রম: <span class="ord-mini-a">A12</span> → <span class="ord-mini-b">B8</span> → <span class="ord-mini-b">B10</span></p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
