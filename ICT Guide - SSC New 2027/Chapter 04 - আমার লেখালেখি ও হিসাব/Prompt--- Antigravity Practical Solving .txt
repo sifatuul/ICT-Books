@@ -1,0 +1,95 @@
+You are an autonomous desktop automation, screenshot-annotation, and Bengali guidebook-layout agent.
+
+### GOAL
+Recreate and update all practical activities ("কাজ") for **SSC ICT Chapter 4 ("অধ্যায়-৪ : আমার লেখালেখি ও হিসাব")** for **The Royal Scientific Publications Ltd. (SSC 2027 Guidebook)** using the **Microsoft Word & Microsoft Excel (2016 or newer)** actually installed on this Windows desktop.
+
+Produce:
+1. A clean, print-ready Microsoft Word file: `SSC_ICT_Chap04_Kaj_2027_Updated.docx`
+2. Two organized folders in the working directory:
+   - `screenshots_raw/` (unmodified captures)
+   - `screenshots_annotated/` (cropped, bordered, numbered & arrow-annotated images)
+
+---
+
+### MANDATORY 2016+ & 2027 WORKFLOW UPDATES (DO NOT USE 2007 STEPS)
+1. **Launching Word / Excel (Modern Windows):**
+   - Replace the old `Start → All Programs → Microsoft Office → Microsoft Office Word/Excel 2007` workflow everywhere.
+   - Use: **কী-বোর্ডের Windows বাটন (বা টাস্কবারের Search আইকন) ক্লিক করে “Word” (বা “Excel”) লিখে সার্চ করুন এবং Enter চাপুন / সবার ওপরের অ্যাপ আইকনে ক্লিক করুন।**
+   - Capture real Windows Search screenshots showing `"Word"` / `"Excel"` and the top result, annotated with circled Bengali numbers (`১`, `২`).
+2. **Word 2016+ UI Names (Match 2027 NCTB Textbook):**
+   - **Office Button** → **File মেনু (`File` tab → Save / Save As → Browse)**
+   - **Page Layout tab** → **`Layout` tab** (for Margins)
+   - **Picture** → **`Insert` → `Illustrations` → `Pictures`**
+   - **WordArt** → **`Insert` → `Text` → `WordArt`** (modern WordArt gallery / `"Your text here"` text box)
+   - **CRITICAL FIX for কাজ–৭ (প্যারাগ্রাফের লাইন ব্যবধান নির্ধারণ, ২০২৭ পৃ. ৭১):**
+     - The 2027 textbook changed this from `Page Layout → Spacing` to **`Home` ট্যাব → `Paragraph` গ্রুপ → `Line and Paragraph Spacing` বাটন**।
+     - Demonstrate selecting the paragraph, clicking **`Home` → `Line Spacing` icon → choosing e.g. `1.5` or `2.0`** and showing the visual before/after result.
+     - Add a concise `Note` explaining the difference between `Line Spacing` (`Home` tab) and `Before/After Paragraph Spacing` (`Layout` tab) if helpful.
+   - **Excel 2016+ UI:** Capture real Excel 2016+ ribbon, Formula Bar, Merge & Center, Wrap Text, AutoFill handle (`+`), Conditional Formatting, Multi-sheet tabs, and Chart Design tools.
+3. **Typography & Verbs:**
+   - Use 2027 NCTB polite imperative spelling where quoting textbook prompts (`করো`, `লেখো`, `দেখো`, `যৌথ বিমা`).
+   - Do NOT mention "Word 2007" or "Excel 2007" anywhere in the instructions, goals, or screenshots.
+
+---
+
+### EXACT DESIGN & STRUCTURE TO FOLLOW FOR EVERY "কাজ"
+Match the exact pedagogical layout of the old TRSP guidebook:
+1. **Header Badge:** `কাজ–X` + exact textbook task statement + right-aligned `[Ref: পাঠ্যবই পৃষ্ঠা-XX]` (using **2027 textbook page numbers** below).
+2. **`কাজের উদ্দেশ্য:`** — 1 crisp sentence explaining what skill is learned.
+3. **`কার্যপদ্ধতি:`** — Short realistic classroom scenario (matching the old guide's tone & examples) followed by *“নিম্নোক্ত ধাপগুলো অনুসরণ করে কাজটি সম্পন্ন করা হলো:”*
+4. **Numbered Steps (`ধাপ–১:`, `ধাপ–২:`, ...):**
+   - Clear, active Bengali step instructions naming the exact tab, group, and button.
+   - Place the corresponding **real, annotated screenshot** right below each step.
+5. **Side Callout Boxes (where genuinely helpful):**
+   - `Note`, `Nice to Know`, or `Spark Note` (clean subtle border & icon).
+
+---
+
+### SCREENSHOT CAPTURE & ANNOTATION SPEC (MANDATORY)
+For EVERY step requiring a visual:
+1. Actually perform the action inside the installed MS Word / MS Excel (and Windows Search).
+2. Capture crisp screenshots (100% scale or clear crop focused strictly on the relevant ribbon/dialog/table/result — no messy unrelated desktop background).
+3. Annotate programmatically (e.g., Python `Pillow` with `NotoSansBengali-Bold.ttf` or clean vector shapes) using:
+   - **Thin solid border** around each screenshot box (`1–1.5 px`, dark gray/black).
+   - **Sequential Bengali circled step markers** (`১`, `২`, `৩`, `৪`...) reset per `কাজ` and kept strictly in click order.
+   - **Clean white-filled circle with thick dark outline** + **crisp straight pointer arrow** pointing right to the exact button/dropdown/field.
+   - **Before → After arrows** (`➡`) where comparing two states (e.g., before/after bullets, numbering, margin change, chart formatting).
+4. Ensure zero clipped Bengali text, zero overlapping circles over key UI text, and high print readability (≥ 150–200 DPI).
+
+---
+
+### ALL TASKS TO COMPLETE & INCLUDE (IN ORDER)
+
+#### Part A: Updated Old-Guide Tasks (2027 Page Refs)
+1. **কাজ–১** `[Ref: পাঠ্যবই পৃষ্ঠা-৬৮]` — ফন্ট স্টাইল, সাইজ ও রঙ ব্যবহার করে প্যারাগ্রাফ লিখে সংরক্ষণ করা।
+   - Use modern Word launch, `SutonnyMJ` (or Bengali font) → mixed font styles (`MuhuriMJ` / `ArhialkhanMJ` or installed Bengali/English fonts with a `Note` if substituted), font size (e.g., `26`), font color, `File → Save As` into folder `Work1` as `Salman_10.docx`.
+2. **কাজ–২** `[Ref: পাঠ্যবই পৃষ্ঠা-৬৯]` — বুলেট ও নম্বর ব্যবহার করে প্রিয় ক্রিকেট খেলোয়াড়দের তালিকা (`মাশরাফি, সাকিব, তামিম, মুশফিক`) — show before→after for both Bullets and Numbering + `Nice to Know`.
+3. **কাজ–৩** `[Ref: পাঠ্যবই পৃষ্ঠা-৬৯]` — ১০ জনের দলের (`শাপলা দল`) নাম, পিতার নাম, বয়স, রোল নম্বর নিয়ে `Insert → Table → Insert Table...` (4 columns × 11 rows) + filled table + `Note`.
+4. **কাজ–৪** `[Ref: পাঠ্যবই পৃষ্ঠা-৭০]` — ডকুমেন্টে ছবি যোগ (`Insert → Illustrations → Pictures → This Device...` → select sample image → `Insert`).
+5. **কাজ–৫.১** `[Ref: পাঠ্যবই পৃষ্ঠা-৭০]` — বিদ্যালয়ের নাম (`Chittagong Government High School`) ওয়ার্ড আর্টের ২টি ভিন্ন স্টাইলে উপস্থাপন (`Insert → Text → WordArt`).
+6. **কাজ–৫.২** `[Ref: পাঠ্যবই পৃষ্ঠা-৭০]` — ডকুমেন্টের মার্জিন নির্ধারণ (`Layout → Page Setup → Margins` → Preset + `Custom Margins...` dialog e.g. Top 2", Bottom 2", Left 1", Right 1") + `Spark Note` comparing before/after.
+7. **কাজ–৬** `[Ref: পাঠ্যবই পৃষ্ঠা-৭১]` — প্যারাগ্রাফের লাইন ব্যবধান নির্ধারণ (**MUST use `Home → Paragraph → Line and Paragraph Spacing`**, NOT old `Page Layout`!) — show before/after spacing clearly + `লক্ষ্য করো` note explaining the 2027 textbook correction.
+8. **কাজ–৭** `[Ref: পাঠ্যবই পৃষ্ঠা-৭১]` — পৃষ্ঠা নম্বর যোগ (`Insert → Header & Footer → Page Number → Top of Page → Plain Number 3 → Close Header and Footer`) এবং `Work8` ফোল্ডারে `Sabrin_5.docx` নামে সংরক্ষণ।
+9. **কাজ–৮** `[Ref: পাঠ্যবই পৃষ্ঠা-৭৪]` — স্প্রেডশিটে গুণ (`ঘনকের আয়তন`: Merge & Center A1:D1, দৈর্ঘ্য `30`, প্রস্থ `13`, উচ্চতা `12`, formula `=A3*B3*C3` ও `=PRODUCT(A3:C3)` → `4680`) + `Note` & `Nice to Know`.
+10. **কাজ–৯** `[Ref: পাঠ্যবই পৃষ্ঠা-৭৫]` — স্প্রেডশিটে ভাগ (`এপ্রিল ২০২৫`: মাসিক আয় `36000`, দিন সংখ্যা `15`, দৈনিক আয় `=A3/B3` → `2400`).
+11. **কাজ–১০** `[Ref: পাঠ্যবই পৃষ্ঠা-৭৫]` — শতকরা ও নিট বেতন (মি. চৌধুরী: মূল বেতন `16500`, বাড়িভাড়া `55%`, চিকিৎসা ভাতা `700`, কল্যাণ তহবিল ও যৌথ বিমা `90`, `Wrap Text`, `=A3+A3*B3%+C3-D3` → `26185`) + `Spark Note` showing the full breakdown.
+
+#### Part B: Brand-New 2027 Textbook Tasks (Not in 2026 Guide)
+12. **কাজ–১১ (নতুন)** `[Ref: পাঠ্যবই পৃষ্ঠা-৭৭]` — **Conditional Formatting অনুশীলনী:** ১০ জন শিক্ষার্থীর ফলাফল টেবিলে গ্রেড অনুযায়ী রং (`সবুজ = A`, `নীল = B`, `কমলা = C`) স্বয়ংক্রিয়ভাবে প্রয়োগ (`Home → Styles → Conditional Formatting → Highlight Cells Rules → Equal To...`).
+13. **কাজ–১২ (নতুন প্রজেক্ট)** `[Ref: পাঠ্যবই পৃষ্ঠা-৭৫–৮১]` — **এক্সেল মাল্টি-শিট রেজাল্ট ও চার্ট প্রজেক্ট:**
+    - ধাপগুলোর বাস্তব স্ক্রিনশটসহ তৈরি করো:
+      - `MarkSheet` (নীল ট্যাব), `Summary` (সবুজ ট্যাব), `Chart` (লাল ট্যাব)
+      - ফাংশন ব্যবহার: `=SUM(C2:E2)`, `AutoFill`, `=AVERAGE(C2:E2)`, নেস্টেড `IF` গ্রেড ফর্মুলা (`=IF(G2>=80,"A",IF(G2>=70,"B",IF(G2>=60,"C","D")))`), `MAX`, `MIN`, `COUNT`, `COUNTIF`, `RANK`
+      - লাইভ লিংকিং: `=MarkSheet!B2`, `=MarkSheet!C2`, `=SUM(MarkSheet!C2:E2)` ইত্যাদি
+      - বার/কলাম চার্ট (`নবম শ্রেণি - মোট নম্বর তুলনা`), `=COUNTIF` সারসংক্ষেপ টেবিল থেকে পাই চার্ট (`2-D Pie`), এবং `Chart Design → Change Colors`, `Legend`, `Data Labels`, `Move Chart`.
+
+---
+
+### FINAL DELIVERABLE & QA CHECKLIST
+Before saving and returning `SSC_ICT_Chap04_Kaj_2027_Updated.docx`:
+- Confirm zero references to `Word 2007`, `Excel 2007`, or `Start → All Programs` remain.
+- Confirm **কাজ–৬ (পৃ. ৭১)** demonstrates `Home → Paragraph → Line Spacing` (not `Page Layout`).
+- Confirm every Excel formula evaluates correctly in real Excel (`4680`, `2400`, `26185`, grade totals/averages/ranks).
+- Confirm all screenshots are crisp, properly cropped, sequentially numbered in Bengali (`১, ২, ৩...`), and cleanly aligned inside the `.docx` with consistent margins, readable Bengali fonts, and zero broken page splits (keep each step text attached to its screenshot using `keep_with_next`).
+
+[SSC%20ICT%20Chapter%204%20Kaj%20-%20Old%20Guide.pdf](file;file:///c%3A/Users/User/Downloads/Telegram%20Desktop/SSC%20ICT%20Chapter%204%20Kaj%20-%20Old%20Guide.pdf) [SSC%20ICT%20Chap%2004%20-%20Edition%202027.pdf](file;file:///c%3A/Users/User/Downloads/Telegram%20Desktop/SSC%20ICT%20Chap%2004%20-%20Edition%202027.pdf) 
